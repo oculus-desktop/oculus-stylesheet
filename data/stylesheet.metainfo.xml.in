@@ -6,9 +6,10 @@
   <metadata_license>CC0-1.0</metadata_license>
   <project_license>GPL-3.0+</project_license>
   <name>System Stylesheet</name>
-  <summary>The look and feel for elementary OS</summary>
+  <summary>The look and feel for Oculus Desktop</summary>
   <description>
-    <p>An original Gtk.CSS stylesheet designed specifically for elementary OS and its desktop environment: Pantheon.</p>
+    <p>An original Gtk.CSS stylesheet designed specifically for Oculus Desktop and its desktop environment: Pantheon.</p>
+    <p>Based on upstream work by elementary, Inc.</p>
   </description>
   <provides>
     <id>io.elementary.stylesheet</id>
@@ -16,11 +17,11 @@
   <content_rating type="oars-1.1" />
   <translation type="gettext">io.elementary.stylesheet</translation>
   <compulsory_for_desktop>Pantheon</compulsory_for_desktop>
-  <developer id="org.elementaryos">
-    <name>elementary, Inc.</name>
+  <developer id="com.oculusdesktop">
+    <name>Oculus Desktop Project</name>
   </developer>
-  <url type="homepage">https://elementary.io</url>
-  <url type="bugtracker">https://github.com/elementary/stylesheet/issues</url>
+  <url type="homepage">https://oculusdesktop.com/</url>
+  <url type="bugtracker">https://github.com/oculus-desktop/os-image/issues</url>
 
   <releases>
     <release version="8.2.2" date="2025-12-02" urgency="medium">
@@ -31,11 +32,11 @@
         </ul>
       </description>
       <issues>
-        <issue url="https://github.com/elementary/stylesheet/issues/1055">Fade out focus rings after a timeout</issue>
-        <issue url="https://github.com/elementary/stylesheet/issues/1069">Preferences tabs focus partially stays on 'General' no matter what</issue>
-        <issue url="https://github.com/elementary/stylesheet/issues/1244">The primary text in Granite.HeaderLabel misaligned when placed in Gtk.Popover</issue>
-        <issue url="https://github.com/elementary/stylesheet/issues/1273">No expanders and sort arrows in Gtk4 TreeView widget</issue>
-        <issue url="https://github.com/elementary/stylesheet/issues/1339">Missing Latte palette</issue>
+        <issue>Fade out focus rings after a timeout</issue>
+        <issue>Preferences tabs focus partially stays on 'General' no matter what</issue>
+        <issue>The primary text in Granite.HeaderLabel misaligned when placed in Gtk.Popover</issue>
+        <issue>No expanders and sort arrows in Gtk4 TreeView widget</issue>
+        <issue>Missing Latte palette</issue>
       </issues>
     </release>
 
@@ -48,7 +49,7 @@
         </ul>
       </description>
       <issues>
-        <issue url="https://github.com/elementary/fileroller/issues/49">Padding in prompts has gone</issue>
+        <issue>Padding in prompts has gone</issue>
       </issues>
     </release>
 
@@ -57,7 +58,7 @@
         <p>Improve support for LibAdwaita widgets:</p>
       </description>
       <issues>
-        <issue url="https://github.com/elementary/stylesheet/issues/1300">Add Support for new Adw.Dialog</issue>
+        <issue>Add Support for new Adw.Dialog</issue>
       </issues>
     </release>
 
@@ -70,7 +71,7 @@
         </ul>
       </description>
       <issues>
-        <issue url="https://github.com/elementary/stylesheet/issues/1291">Tabs on Epiphany camouflague with the new flat header</issue>
+        <issue>Tabs on Epiphany camouflague with the new flat header</issue>
       </issues>
     </release>
 
@@ -121,7 +122,7 @@
         </ul>
       </description>
       <issues>
-        <issue url="https://github.com/elementary/stylesheet/issues/1253">Window margins cause titlebar issues in Mutter 44</issue>
+        <issue>Window margins cause titlebar issues in Mutter 44</issue>
       </issues>
     </release>
 
@@ -146,9 +147,9 @@
 
     <release version="7.0.1" date="2022-10-10" urgency="medium">
       <issues>
-        <issue url="https://github.com/elementary/stylesheet/issues/1209">Headerbars: correct window control spacing in RTL, and separator width</issue>
-        <issue url="https://github.com/elementary/stylesheet/issues/1216">Fix arrow size in disabled comboboxes in popovers</issue>
-        <issue url="https://github.com/elementary/stylesheet/issues/1219">Show scale marks</issue>
+        <issue>Headerbars: correct window control spacing in RTL, and separator width</issue>
+        <issue>Fix arrow size in disabled comboboxes in popovers</issue>
+        <issue>Show scale marks</issue>
       </issues>
     </release>
 

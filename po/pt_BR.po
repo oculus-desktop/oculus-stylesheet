@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: extra\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-09-22 01:20+0000\n"
+"POT-Creation-Date: 2026-12-05 20:54+0000\n"
 "PO-Revision-Date: 2025-07-28 23:55+0000\n"
 "Last-Translator: Guilherme Faura <guilhermefaura@gmail.com>\n"
 "Language-Team: Portuguese (Brazil) <https://l10n.elementaryos.org/projects/"
@@ -24,154 +24,103 @@ msgid "System Stylesheet"
 msgstr "Folha de estilo do sistema"
 
 #: data/stylesheet.metainfo.xml.in:9
-msgid "The look and feel for elementary OS"
+#, fuzzy
+msgid "The look and feel for Oculus Desktop"
 msgstr "A aparência do elementary OS"
 
 #: data/stylesheet.metainfo.xml.in:11
+#, fuzzy
 msgid ""
-"An original Gtk.CSS stylesheet designed specifically for elementary OS and "
+"An original Gtk.CSS stylesheet designed specifically for Oculus Desktop and "
 "its desktop environment: Pantheon."
 msgstr ""
 "Uma folha de estilo Gtk.CSS desenhada especificamente para o elementary OS e "
 "o seu ambiente de trabalho: Pantheon."
 
-#: data/stylesheet.metainfo.xml.in:20
-msgid "elementary, Inc."
-msgstr "elementary, Inc."
-
-#: data/stylesheet.metainfo.xml.in:28 data/stylesheet.metainfo.xml.in:44
-#: data/stylesheet.metainfo.xml.in:57 data/stylesheet.metainfo.xml.in:66
-#: data/stylesheet.metainfo.xml.in:79 data/stylesheet.metainfo.xml.in:98
-#: data/stylesheet.metainfo.xml.in:112 data/stylesheet.metainfo.xml.in:130
-msgid "Improve support for LibAdwaita widgets:"
-msgstr "Melhora o suporte para os widgets do LibAdwaita:"
-
-#: data/stylesheet.metainfo.xml.in:30
-msgid "Add Adw.NavigationSplitView styles"
-msgstr "Adicionar estilos Adw.NavigationSplitView"
-
-#: data/stylesheet.metainfo.xml.in:46
-msgid "Adw.ViewSwitcher: Fix crash with icon size"
-msgstr "Adw.ViewSwitcher: Correção de quebra com o tamanho do ícone"
-
-#: data/stylesheet.metainfo.xml.in:47
-msgid "Add Latte stylesheet"
-msgstr "Adicionada paleta Latte"
-
-#: data/stylesheet.metainfo.xml.in:68
-msgid ""
-"Adw.ToolbarView: add \"bottom-bar\" styles for \"raised\" and \"border\""
-msgstr ""
-"Adw.ToolbarView: adiciona estilos \"bottom-bar\" para \"raised\" e \"border\""
-
-#: data/stylesheet.metainfo.xml.in:69
-msgid "NavigationView: Fix missing shadows and dimming"
-msgstr "NavigationView: Correção das sombras e escurecimento"
-
-#: data/stylesheet.metainfo.xml.in:81
-msgid "Adw.ToolbarView"
+#: data/stylesheet.metainfo.xml.in:12
+msgid "Based on upstream work by elementary, Inc."
 msgstr ""
 
-#: data/stylesheet.metainfo.xml.in:82
-msgid "Adw.Toast"
-msgstr ""
+#~ msgid "elementary, Inc."
+#~ msgstr "elementary, Inc."
 
-#: data/stylesheet.metainfo.xml.in:84 data/stylesheet.metainfo.xml.in:102
-msgid "GTK 4 Improvements:"
-msgstr "Melhorias do GTK 4:"
+#~ msgid "Improve support for LibAdwaita widgets:"
+#~ msgstr "Melhora o suporte para os widgets do LibAdwaita:"
 
-#: data/stylesheet.metainfo.xml.in:86
-msgid "Remove styles shipped in Granite"
-msgstr "Remove estilos incluídos no Granite"
+#~ msgid "Add Adw.NavigationSplitView styles"
+#~ msgstr "Adicionar estilos Adw.NavigationSplitView"
 
-#: data/stylesheet.metainfo.xml.in:87
-msgid "Fix destructive menuitem"
-msgstr "Correção do menuitem destrutivo"
+#~ msgid "Adw.ViewSwitcher: Fix crash with icon size"
+#~ msgstr "Adw.ViewSwitcher: Correção de quebra com o tamanho do ícone"
 
-#: data/stylesheet.metainfo.xml.in:88
-msgid "Fix size of menubars that contain buttons"
-msgstr "Correção do tamanho dos menubars que contêm botões"
+#~ msgid "Add Latte stylesheet"
+#~ msgstr "Adicionada paleta Latte"
 
-#: data/stylesheet.metainfo.xml.in:89
-msgid "Adjust warning icon color"
-msgstr "Ajuste na cor do ícone de alerta"
+#~ msgid ""
+#~ "Adw.ToolbarView: add \"bottom-bar\" styles for \"raised\" and \"border\""
+#~ msgstr ""
+#~ "Adw.ToolbarView: adiciona estilos \"bottom-bar\" para \"raised\" e "
+#~ "\"border\""
 
-#: data/stylesheet.metainfo.xml.in:90
-msgid "Fix popovermenu height when it contains a single item"
-msgstr "Correção na altura do popovermenu quando contêm apenas um item"
+#~ msgid "NavigationView: Fix missing shadows and dimming"
+#~ msgstr "NavigationView: Correção das sombras e escurecimento"
 
-#: data/stylesheet.metainfo.xml.in:91
-msgid "Flatter window control styles"
-msgstr "Estilos do controle de janela mais plano"
+#~ msgid "GTK 4 Improvements:"
+#~ msgstr "Melhorias do GTK 4:"
 
-#: data/stylesheet.metainfo.xml.in:100
-msgid "Adw.TabOverview"
-msgstr ""
+#~ msgid "Remove styles shipped in Granite"
+#~ msgstr "Remove estilos incluídos no Granite"
 
-#: data/stylesheet.metainfo.xml.in:104
-msgid "Add missing \".default-decoration\" style for compact headerbars"
-msgstr ""
-"Adicionado o estilo \".default-decoration\" faltante nos headerbars compactos"
+#~ msgid "Fix destructive menuitem"
+#~ msgstr "Correção do menuitem destrutivo"
 
-#: data/stylesheet.metainfo.xml.in:105
-msgid "Add Latte palette"
-msgstr "Adicione a paleta Latte"
+#~ msgid "Fix size of menubars that contain buttons"
+#~ msgstr "Correção do tamanho dos menubars que contêm botões"
 
-#: data/stylesheet.metainfo.xml.in:114
-msgid "Adw.AboutWindow"
-msgstr ""
+#~ msgid "Adjust warning icon color"
+#~ msgstr "Ajuste na cor do ícone de alerta"
 
-#: data/stylesheet.metainfo.xml.in:115
-msgid "Adw.MessageDialog"
-msgstr ""
+#~ msgid "Fix popovermenu height when it contains a single item"
+#~ msgstr "Correção na altura do popovermenu quando contêm apenas um item"
 
-#: data/stylesheet.metainfo.xml.in:117 data/stylesheet.metainfo.xml.in:136
-msgid "GTK 4 Fixes:"
-msgstr "Correções do GTK 4:"
+#~ msgid "Flatter window control styles"
+#~ msgstr "Estilos do controle de janela mais plano"
 
-#: data/stylesheet.metainfo.xml.in:119
-msgid ""
-"Support \".destructive\" and \".suggested\" in addition to \".destructive-"
-"action\" and \".suggested-action\""
-msgstr ""
-"Suporte para o \".destructive\" e \".suggested\" além do \".destructive-"
-"action\" e \".suggested-action\""
+#~ msgid "Add missing \".default-decoration\" style for compact headerbars"
+#~ msgstr ""
+#~ "Adicionado o estilo \".default-decoration\" faltante nos headerbars "
+#~ "compactos"
 
-#: data/stylesheet.metainfo.xml.in:120
-msgid "\".raised\" overrides \".flat\" in Buttons"
-msgstr "\".raised\" sobrescreve \".flat\" em Buttons"
+#~ msgid "Add Latte palette"
+#~ msgstr "Adicione a paleta Latte"
 
-#: data/stylesheet.metainfo.xml.in:132
-msgid "Adw.PreferencesWindow"
-msgstr ""
+#~ msgid "GTK 4 Fixes:"
+#~ msgstr "Correções do GTK 4:"
 
-#: data/stylesheet.metainfo.xml.in:133
-msgid "Adw.StatusPage"
-msgstr ""
+#~ msgid ""
+#~ "Support \".destructive\" and \".suggested\" in addition to \".destructive-"
+#~ "action\" and \".suggested-action\""
+#~ msgstr ""
+#~ "Suporte para o \".destructive\" e \".suggested\" além do \".destructive-"
+#~ "action\" e \".suggested-action\""
 
-#: data/stylesheet.metainfo.xml.in:134
-msgid "Adw.TabBar"
-msgstr ""
+#~ msgid "\".raised\" overrides \".flat\" in Buttons"
+#~ msgstr "\".raised\" sobrescreve \".flat\" em Buttons"
 
-#: data/stylesheet.metainfo.xml.in:138
-msgid "Correctly style list rows in popover menus"
-msgstr "Correção do estilo das linhas em listas nos menus popover"
+#~ msgid "Correctly style list rows in popover menus"
+#~ msgstr "Correção do estilo das linhas em listas nos menus popover"
 
-#: data/stylesheet.metainfo.xml.in:139
-msgid "Style headerbars without \".titlebar\""
-msgstr "Estilo dos headerbars sem \".titlebar\""
+#~ msgid "Style headerbars without \".titlebar\""
+#~ msgstr "Estilo dos headerbars sem \".titlebar\""
 
-#: data/stylesheet.metainfo.xml.in:140
-msgid "Style fullscreen windows"
-msgstr "Adicionado estilo para janelas em tela cheia"
+#~ msgid "Style fullscreen windows"
+#~ msgstr "Adicionado estilo para janelas em tela cheia"
 
-#: data/stylesheet.metainfo.xml.in:141
-msgid "Style SearchBars"
-msgstr "Estilo do SearchBars"
+#~ msgid "Style SearchBars"
+#~ msgstr "Estilo do SearchBars"
 
-#: data/stylesheet.metainfo.xml.in:142
-msgid "Add spacing between HeaderBar buttons"
-msgstr "Adicionado espaçamento entre os botões do HeaderBar"
+#~ msgid "Add spacing between HeaderBar buttons"
+#~ msgstr "Adicionado espaçamento entre os botões do HeaderBar"
 
 #~ msgid "Improvements:"
 #~ msgstr "Melhorias:"

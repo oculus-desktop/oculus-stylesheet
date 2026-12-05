@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: extra\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-09-22 01:20+0000\n"
+"POT-Creation-Date: 2026-12-05 20:54+0000\n"
 "PO-Revision-Date: 2025-07-10 07:55+0000\n"
 "Last-Translator: Ryo Nakano <ryonakaknock3@gmail.com>\n"
 "Language-Team: Japanese <https://l10n.elementaryos.org/projects/desktop/"
@@ -24,159 +24,113 @@ msgid "System Stylesheet"
 msgstr "システムのスタイルシート"
 
 #: data/stylesheet.metainfo.xml.in:9
-msgid "The look and feel for elementary OS"
+#, fuzzy
+msgid "The look and feel for Oculus Desktop"
 msgstr "elementary OS の外観と操作性を定義"
 
 #: data/stylesheet.metainfo.xml.in:11
+#, fuzzy
 msgid ""
-"An original Gtk.CSS stylesheet designed specifically for elementary OS and "
+"An original Gtk.CSS stylesheet designed specifically for Oculus Desktop and "
 "its desktop environment: Pantheon."
 msgstr ""
 "elementary OS とそのデスクトップ環境 (Pantheon) 用にデザインされた、オリジナ"
 "ルの Gtk.CSS スタイルシートです。"
 
-#: data/stylesheet.metainfo.xml.in:20
-msgid "elementary, Inc."
-msgstr "elementary, Inc."
-
-#: data/stylesheet.metainfo.xml.in:28 data/stylesheet.metainfo.xml.in:44
-#: data/stylesheet.metainfo.xml.in:57 data/stylesheet.metainfo.xml.in:66
-#: data/stylesheet.metainfo.xml.in:79 data/stylesheet.metainfo.xml.in:98
-#: data/stylesheet.metainfo.xml.in:112 data/stylesheet.metainfo.xml.in:130
-msgid "Improve support for LibAdwaita widgets:"
-msgstr "LibAdwaita ウィジェットへの対応を改善:"
-
-#: data/stylesheet.metainfo.xml.in:30
-msgid "Add Adw.NavigationSplitView styles"
-msgstr "Adw.NavigationSplitView のスタイルを追加"
-
-#: data/stylesheet.metainfo.xml.in:46
-msgid "Adw.ViewSwitcher: Fix crash with icon size"
-msgstr "Adw.ViewSwitcher: アイコンサイズの指定が原因のクラッシュを修正"
-
-#: data/stylesheet.metainfo.xml.in:47
-msgid "Add Latte stylesheet"
-msgstr "ラテ色のスタイルシートを追加"
-
-#: data/stylesheet.metainfo.xml.in:68
-msgid ""
-"Adw.ToolbarView: add \"bottom-bar\" styles for \"raised\" and \"border\""
-msgstr ""
-"Adw.ToolbarView: \"raised\" と \"border\" を設定する \"bottom-bar\" スタイル"
-"を追加"
-
-#: data/stylesheet.metainfo.xml.in:69
-msgid "NavigationView: Fix missing shadows and dimming"
-msgstr "NavigationView: 影と調光がなかった不具合を修正"
-
-#: data/stylesheet.metainfo.xml.in:81
-msgid "Adw.ToolbarView"
-msgstr "Adw.ToolbarView"
-
-#: data/stylesheet.metainfo.xml.in:82
-msgid "Adw.Toast"
+#: data/stylesheet.metainfo.xml.in:12
+msgid "Based on upstream work by elementary, Inc."
 msgstr ""
 
-#: data/stylesheet.metainfo.xml.in:84 data/stylesheet.metainfo.xml.in:102
-msgid "GTK 4 Improvements:"
-msgstr "GTK 4 対応改善:"
+#~ msgid "elementary, Inc."
+#~ msgstr "elementary, Inc."
 
-#: data/stylesheet.metainfo.xml.in:86
-msgid "Remove styles shipped in Granite"
-msgstr "Granite にて提供されるスタイルを削除"
+#~ msgid "Improve support for LibAdwaita widgets:"
+#~ msgstr "LibAdwaita ウィジェットへの対応を改善:"
 
-#: data/stylesheet.metainfo.xml.in:87
-msgid "Fix destructive menuitem"
-msgstr "破壊的アクションのメニュー項目のスタイルを修正"
+#~ msgid "Add Adw.NavigationSplitView styles"
+#~ msgstr "Adw.NavigationSplitView のスタイルを追加"
 
-#: data/stylesheet.metainfo.xml.in:88
-msgid "Fix size of menubars that contain buttons"
-msgstr "ボタンを含むメニューバーのサイズを修正"
+#~ msgid "Adw.ViewSwitcher: Fix crash with icon size"
+#~ msgstr "Adw.ViewSwitcher: アイコンサイズの指定が原因のクラッシュを修正"
 
-#: data/stylesheet.metainfo.xml.in:89
-msgid "Adjust warning icon color"
-msgstr "警告アイコンの色を調整"
+#~ msgid "Add Latte stylesheet"
+#~ msgstr "ラテ色のスタイルシートを追加"
 
-#: data/stylesheet.metainfo.xml.in:90
-msgid "Fix popovermenu height when it contains a single item"
-msgstr "ポップオーバーメニューに 1 つしか項目がない場合の高さを修正"
+#~ msgid ""
+#~ "Adw.ToolbarView: add \"bottom-bar\" styles for \"raised\" and \"border\""
+#~ msgstr ""
+#~ "Adw.ToolbarView: \"raised\" と \"border\" を設定する \"bottom-bar\" スタイ"
+#~ "ルを追加"
 
-#: data/stylesheet.metainfo.xml.in:91
-msgid "Flatter window control styles"
-msgstr "ウィンドウコントロールをよりフラットなスタイルに修正"
+#~ msgid "NavigationView: Fix missing shadows and dimming"
+#~ msgstr "NavigationView: 影と調光がなかった不具合を修正"
 
-#: data/stylesheet.metainfo.xml.in:100
-msgid "Adw.TabOverview"
-msgstr "Adw.TabOverview"
+#~ msgid "Adw.ToolbarView"
+#~ msgstr "Adw.ToolbarView"
 
-#: data/stylesheet.metainfo.xml.in:104
-msgid "Add missing \".default-decoration\" style for compact headerbars"
-msgstr ""
-"コンパクトなヘッダーバー用の \".default-decoration\" スタイルが存在していな"
-"かった不具合を修正"
+#~ msgid "GTK 4 Improvements:"
+#~ msgstr "GTK 4 対応改善:"
 
-#: data/stylesheet.metainfo.xml.in:105
-msgid "Add Latte palette"
-msgstr "ラテ色のパレットを追加"
+#~ msgid "Remove styles shipped in Granite"
+#~ msgstr "Granite にて提供されるスタイルを削除"
 
-#: data/stylesheet.metainfo.xml.in:114
-msgid "Adw.AboutWindow"
-msgstr ""
+#~ msgid "Fix destructive menuitem"
+#~ msgstr "破壊的アクションのメニュー項目のスタイルを修正"
 
-#: data/stylesheet.metainfo.xml.in:115
-msgid "Adw.MessageDialog"
-msgstr ""
+#~ msgid "Fix size of menubars that contain buttons"
+#~ msgstr "ボタンを含むメニューバーのサイズを修正"
 
-#: data/stylesheet.metainfo.xml.in:117 data/stylesheet.metainfo.xml.in:136
-msgid "GTK 4 Fixes:"
-msgstr "GTK 4 に関する修正点:"
+#~ msgid "Adjust warning icon color"
+#~ msgstr "警告アイコンの色を調整"
 
-#: data/stylesheet.metainfo.xml.in:119
-msgid ""
-"Support \".destructive\" and \".suggested\" in addition to \".destructive-"
-"action\" and \".suggested-action\""
-msgstr ""
-"\".destructive-action\" と \".suggested-action\" に加えて、\".destructive\" "
-"と \".suggested\" に対応"
+#~ msgid "Fix popovermenu height when it contains a single item"
+#~ msgstr "ポップオーバーメニューに 1 つしか項目がない場合の高さを修正"
 
-#: data/stylesheet.metainfo.xml.in:120
-msgid "\".raised\" overrides \".flat\" in Buttons"
-msgstr "ボタン: \".raised\" が \".flat\" を上書きするように修正"
+#~ msgid "Flatter window control styles"
+#~ msgstr "ウィンドウコントロールをよりフラットなスタイルに修正"
 
-#: data/stylesheet.metainfo.xml.in:132
-msgid "Adw.PreferencesWindow"
-msgstr ""
+#~ msgid "Adw.TabOverview"
+#~ msgstr "Adw.TabOverview"
 
-#: data/stylesheet.metainfo.xml.in:133
-msgid "Adw.StatusPage"
-msgstr ""
+#~ msgid "Add missing \".default-decoration\" style for compact headerbars"
+#~ msgstr ""
+#~ "コンパクトなヘッダーバー用の \".default-decoration\" スタイルが存在してい"
+#~ "なかった不具合を修正"
 
-#: data/stylesheet.metainfo.xml.in:134
-msgid "Adw.TabBar"
-msgstr ""
+#~ msgid "Add Latte palette"
+#~ msgstr "ラテ色のパレットを追加"
 
-#: data/stylesheet.metainfo.xml.in:138
-msgid "Correctly style list rows in popover menus"
-msgstr ""
-"ポップオーバーメニュー内のリストの各行にスタイルが適切に適用されるように修正"
+#~ msgid "GTK 4 Fixes:"
+#~ msgstr "GTK 4 に関する修正点:"
 
-#: data/stylesheet.metainfo.xml.in:139
-msgid "Style headerbars without \".titlebar\""
-msgstr ""
-"\".titlebar\" クラスの指定がないヘッダーバーにもスタイルが適用されるように修"
-"正"
+#~ msgid ""
+#~ "Support \".destructive\" and \".suggested\" in addition to \".destructive-"
+#~ "action\" and \".suggested-action\""
+#~ msgstr ""
+#~ "\".destructive-action\" と \".suggested-action\" に加えて、"
+#~ "\".destructive\" と \".suggested\" に対応"
 
-#: data/stylesheet.metainfo.xml.in:140
-msgid "Style fullscreen windows"
-msgstr "全画面表示のウィンドウ用のスタイルを追加"
+#~ msgid "\".raised\" overrides \".flat\" in Buttons"
+#~ msgstr "ボタン: \".raised\" が \".flat\" を上書きするように修正"
 
-#: data/stylesheet.metainfo.xml.in:141
-msgid "Style SearchBars"
-msgstr "SearchBar 用のスタイルを追加"
+#~ msgid "Correctly style list rows in popover menus"
+#~ msgstr ""
+#~ "ポップオーバーメニュー内のリストの各行にスタイルが適切に適用されるように修"
+#~ "正"
 
-#: data/stylesheet.metainfo.xml.in:142
-msgid "Add spacing between HeaderBar buttons"
-msgstr "HeaderBar に配置されたボタンに間隔を追加"
+#~ msgid "Style headerbars without \".titlebar\""
+#~ msgstr ""
+#~ "\".titlebar\" クラスの指定がないヘッダーバーにもスタイルが適用されるように"
+#~ "修正"
+
+#~ msgid "Style fullscreen windows"
+#~ msgstr "全画面表示のウィンドウ用のスタイルを追加"
+
+#~ msgid "Style SearchBars"
+#~ msgstr "SearchBar 用のスタイルを追加"
+
+#~ msgid "Add spacing between HeaderBar buttons"
+#~ msgstr "HeaderBar に配置されたボタンに間隔を追加"
 
 #~ msgid "Improvements:"
 #~ msgstr "改善点:"

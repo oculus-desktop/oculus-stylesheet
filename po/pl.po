@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: extra\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-09-22 01:20+0000\n"
+"POT-Creation-Date: 2026-12-05 20:54+0000\n"
 "PO-Revision-Date: 2024-06-12 15:29+0000\n"
 "Last-Translator: Marcin Serwin <marcin.serwin0@protonmail.com>\n"
 "Language-Team: Polish <https://l10n.elementary.io/projects/desktop/"
@@ -25,162 +25,124 @@ msgid "System Stylesheet"
 msgstr "Systemowy arkusz stylu"
 
 #: data/stylesheet.metainfo.xml.in:9
-msgid "The look and feel for elementary OS"
+#, fuzzy
+msgid "The look and feel for Oculus Desktop"
 msgstr "Wygląd elementary OS"
 
 #: data/stylesheet.metainfo.xml.in:11
+#, fuzzy
 msgid ""
-"An original Gtk.CSS stylesheet designed specifically for elementary OS and "
+"An original Gtk.CSS stylesheet designed specifically for Oculus Desktop and "
 "its desktop environment: Pantheon."
 msgstr ""
 "Oryginalny styl Gtk.CSS zaprojektowany specjalnie dla elementary OS i jego "
 "środowiska pulpitu: Pantheon."
 
-#: data/stylesheet.metainfo.xml.in:20
-msgid "elementary, Inc."
-msgstr "elementary, Inc."
-
-#: data/stylesheet.metainfo.xml.in:28 data/stylesheet.metainfo.xml.in:44
-#: data/stylesheet.metainfo.xml.in:57 data/stylesheet.metainfo.xml.in:66
-#: data/stylesheet.metainfo.xml.in:79 data/stylesheet.metainfo.xml.in:98
-#: data/stylesheet.metainfo.xml.in:112 data/stylesheet.metainfo.xml.in:130
-msgid "Improve support for LibAdwaita widgets:"
-msgstr "Lepsze wsparcie dla widżetów LibAdwaita:"
-
-#: data/stylesheet.metainfo.xml.in:30
-msgid "Add Adw.NavigationSplitView styles"
+#: data/stylesheet.metainfo.xml.in:12
+msgid "Based on upstream work by elementary, Inc."
 msgstr ""
 
-#: data/stylesheet.metainfo.xml.in:46
-msgid "Adw.ViewSwitcher: Fix crash with icon size"
-msgstr ""
+#~ msgid "elementary, Inc."
+#~ msgstr "elementary, Inc."
 
-#: data/stylesheet.metainfo.xml.in:47
+#~ msgid "Improve support for LibAdwaita widgets:"
+#~ msgstr "Lepsze wsparcie dla widżetów LibAdwaita:"
+
 #, fuzzy
-#| msgid "Add Latte palette"
-msgid "Add Latte stylesheet"
-msgstr "Dodano paletę Latte"
+#~| msgid "Add Latte palette"
+#~ msgid "Add Latte stylesheet"
+#~ msgstr "Dodano paletę Latte"
 
-#: data/stylesheet.metainfo.xml.in:68
-msgid ""
-"Adw.ToolbarView: add \"bottom-bar\" styles for \"raised\" and \"border\""
-msgstr ""
-"Adw.ToolbarView: Dodano style „bottom-bar” dla \"raised\" oraz „border”"
+#~ msgid ""
+#~ "Adw.ToolbarView: add \"bottom-bar\" styles for \"raised\" and \"border\""
+#~ msgstr ""
+#~ "Adw.ToolbarView: Dodano style „bottom-bar” dla \"raised\" oraz „border”"
 
-#: data/stylesheet.metainfo.xml.in:69
-msgid "NavigationView: Fix missing shadows and dimming"
-msgstr "NavigationView: Naprawiono brakujące cienie i przygaszanie"
+#~ msgid "NavigationView: Fix missing shadows and dimming"
+#~ msgstr "NavigationView: Naprawiono brakujące cienie i przygaszanie"
 
-#: data/stylesheet.metainfo.xml.in:81
 #, fuzzy
-#| msgid "Adw.TabOverview"
-msgid "Adw.ToolbarView"
-msgstr "Adw.TabOverview"
+#~| msgid "Adw.TabOverview"
+#~ msgid "Adw.ToolbarView"
+#~ msgstr "Adw.TabOverview"
 
-#: data/stylesheet.metainfo.xml.in:82
 #, fuzzy
-#| msgid "Adw.TabBar"
-msgid "Adw.Toast"
-msgstr "Adw.TabBar"
+#~| msgid "Adw.TabBar"
+#~ msgid "Adw.Toast"
+#~ msgstr "Adw.TabBar"
 
-#: data/stylesheet.metainfo.xml.in:84 data/stylesheet.metainfo.xml.in:102
-msgid "GTK 4 Improvements:"
-msgstr "Ulepszenia GTK 4:"
+#~ msgid "GTK 4 Improvements:"
+#~ msgstr "Ulepszenia GTK 4:"
 
-#: data/stylesheet.metainfo.xml.in:86
-msgid "Remove styles shipped in Granite"
-msgstr "Usunięto style dostarczane w Granite"
+#~ msgid "Remove styles shipped in Granite"
+#~ msgstr "Usunięto style dostarczane w Granite"
 
-#: data/stylesheet.metainfo.xml.in:87
-msgid "Fix destructive menuitem"
-msgstr "Naprawiono niszczący menuitem"
+#~ msgid "Fix destructive menuitem"
+#~ msgstr "Naprawiono niszczący menuitem"
 
-#: data/stylesheet.metainfo.xml.in:88
-msgid "Fix size of menubars that contain buttons"
-msgstr "Naprawiono rozmiar pasków menu zawierających przyciski"
+#~ msgid "Fix size of menubars that contain buttons"
+#~ msgstr "Naprawiono rozmiar pasków menu zawierających przyciski"
 
-#: data/stylesheet.metainfo.xml.in:89
-msgid "Adjust warning icon color"
-msgstr "Poprawiono kolor ikony ostrzeżenia"
+#~ msgid "Adjust warning icon color"
+#~ msgstr "Poprawiono kolor ikony ostrzeżenia"
 
-#: data/stylesheet.metainfo.xml.in:90
-msgid "Fix popovermenu height when it contains a single item"
-msgstr ""
-"Naprawiono wysokość wyskakującego menu zawierającego pojedynczy element"
+#~ msgid "Fix popovermenu height when it contains a single item"
+#~ msgstr ""
+#~ "Naprawiono wysokość wyskakującego menu zawierającego pojedynczy element"
 
-#: data/stylesheet.metainfo.xml.in:91
-msgid "Flatter window control styles"
-msgstr "Płaskie style kontroli okien"
+#~ msgid "Flatter window control styles"
+#~ msgstr "Płaskie style kontroli okien"
 
-#: data/stylesheet.metainfo.xml.in:100
-msgid "Adw.TabOverview"
-msgstr "Adw.TabOverview"
+#~ msgid "Adw.TabOverview"
+#~ msgstr "Adw.TabOverview"
 
-#: data/stylesheet.metainfo.xml.in:104
-msgid "Add missing \".default-decoration\" style for compact headerbars"
-msgstr ""
-"Dodano brakujący styl „.default-decoration” dla kompaktowych pasków "
-"tytułowych"
+#~ msgid "Add missing \".default-decoration\" style for compact headerbars"
+#~ msgstr ""
+#~ "Dodano brakujący styl „.default-decoration” dla kompaktowych pasków "
+#~ "tytułowych"
 
-#: data/stylesheet.metainfo.xml.in:105
-msgid "Add Latte palette"
-msgstr "Dodano paletę Latte"
+#~ msgid "Add Latte palette"
+#~ msgstr "Dodano paletę Latte"
 
-#: data/stylesheet.metainfo.xml.in:114
-msgid "Adw.AboutWindow"
-msgstr "Adw.AboutWindow"
+#~ msgid "Adw.AboutWindow"
+#~ msgstr "Adw.AboutWindow"
 
-#: data/stylesheet.metainfo.xml.in:115
-msgid "Adw.MessageDialog"
-msgstr ""
+#~ msgid "GTK 4 Fixes:"
+#~ msgstr "Poprawki dla GTK 4:"
 
-#: data/stylesheet.metainfo.xml.in:117 data/stylesheet.metainfo.xml.in:136
-msgid "GTK 4 Fixes:"
-msgstr "Poprawki dla GTK 4:"
+#~ msgid ""
+#~ "Support \".destructive\" and \".suggested\" in addition to \".destructive-"
+#~ "action\" and \".suggested-action\""
+#~ msgstr ""
+#~ "Wsparcie dla „.destructive” oraz „.suggested” w dodatku do „.destructive-"
+#~ "action” i „.suggested-action”"
 
-#: data/stylesheet.metainfo.xml.in:119
-msgid ""
-"Support \".destructive\" and \".suggested\" in addition to \".destructive-"
-"action\" and \".suggested-action\""
-msgstr ""
-"Wsparcie dla „.destructive” oraz „.suggested” w dodatku do „.destructive-"
-"action” i „.suggested-action”"
+#~ msgid "\".raised\" overrides \".flat\" in Buttons"
+#~ msgstr "„.raised” nadpisuje „.flat” w przyciskach"
 
-#: data/stylesheet.metainfo.xml.in:120
-msgid "\".raised\" overrides \".flat\" in Buttons"
-msgstr "„.raised” nadpisuje „.flat” w przyciskach"
+#~ msgid "Adw.PreferencesWindow"
+#~ msgstr "Adw.PreferencesWindow"
 
-#: data/stylesheet.metainfo.xml.in:132
-msgid "Adw.PreferencesWindow"
-msgstr "Adw.PreferencesWindow"
+#~ msgid "Adw.StatusPage"
+#~ msgstr "Adw.StatusPage"
 
-#: data/stylesheet.metainfo.xml.in:133
-msgid "Adw.StatusPage"
-msgstr "Adw.StatusPage"
+#~ msgid "Adw.TabBar"
+#~ msgstr "Adw.TabBar"
 
-#: data/stylesheet.metainfo.xml.in:134
-msgid "Adw.TabBar"
-msgstr "Adw.TabBar"
+#~ msgid "Correctly style list rows in popover menus"
+#~ msgstr "Poprawiono styl wierszy list w wyskakujących menu"
 
-#: data/stylesheet.metainfo.xml.in:138
-msgid "Correctly style list rows in popover menus"
-msgstr "Poprawiono styl wierszy list w wyskakujących menu"
+#~ msgid "Style headerbars without \".titlebar\""
+#~ msgstr "Paski główne są teraz stylowane bez „.titlebar”"
 
-#: data/stylesheet.metainfo.xml.in:139
-msgid "Style headerbars without \".titlebar\""
-msgstr "Paski główne są teraz stylowane bez „.titlebar”"
+#~ msgid "Style fullscreen windows"
+#~ msgstr "Stylowanie okien pełnoekranowych"
 
-#: data/stylesheet.metainfo.xml.in:140
-msgid "Style fullscreen windows"
-msgstr "Stylowanie okien pełnoekranowych"
+#~ msgid "Style SearchBars"
+#~ msgstr "Stylowanie pasków wyszukiwania"
 
-#: data/stylesheet.metainfo.xml.in:141
-msgid "Style SearchBars"
-msgstr "Stylowanie pasków wyszukiwania"
-
-#: data/stylesheet.metainfo.xml.in:142
-msgid "Add spacing between HeaderBar buttons"
-msgstr "Dodano odstęp pomiędzy ikonami w pasku głównym"
+#~ msgid "Add spacing between HeaderBar buttons"
+#~ msgstr "Dodano odstęp pomiędzy ikonami w pasku głównym"
 
 #~ msgid "Improvements:"
 #~ msgstr "Ulepszenia:"
