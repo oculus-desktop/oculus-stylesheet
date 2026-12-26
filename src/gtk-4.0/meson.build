@@ -53,3 +53,37 @@ foreach variant : variants
         'assets',
     ], install_dir: dest_theme_dir / 'gtk-4.0' )
 endforeach
+
+# Stained Glass: the same variant with _glass.scss over it, under the theme name <variant>-glass
+foreach variant : variants
+    dest_theme_dir = get_option('datadir') / 'themes' / meson.project_name() + '.' + variant + '-glass'
+
+    foreach shade : [ '', '-dark' ]
+        glass_source = configure_file(
+            input : 'glass.scss.in',
+            output : variant + '-glass' + shade + '.scss',
+            configuration : {
+                'SOURCE_DIR' : meson.current_source_dir(),
+                'VARIANT' : variant + shade
+            }
+        )
+
+        glass_target = custom_target(
+            meson.project_name() + '.' + variant + '-glass' + shade,
+            input : glass_source,
+            output : variant + '-glass' + shade + '.css',
+            command : sass_command,
+            depend_files : files('_glass.scss'),
+            build_by_default: true
+        )
+
+        meson.add_install_script (install_exec,
+            glass_target.full_path(),
+            dest_theme_dir / 'gtk-4.0' / 'gtk' + shade + '.css'
+        )
+    endforeach
+
+    install_subdir([
+        'assets',
+    ], install_dir: dest_theme_dir / 'gtk-4.0' )
+endforeach

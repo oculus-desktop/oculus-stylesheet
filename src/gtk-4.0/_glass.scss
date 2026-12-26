@@ -1,0 +1,173 @@
+// Stained Glass: Watson with translucent, blurred headers, sidebars and menus, stained with the accent color.
+// It is imported after a whole Watson variant and only overrides it. GTK asks the compositor to blur behind what has a
+// backdrop-filter, so content that keeps an opaque background is left alone.
+//
+// A window is see-through only when its app adds the "glass" style class to it. The app then has to paint everything
+// that is not a header or a sidebar, usually by giving its content the "background" class. Watson has no rules for
+// either, so an app can add the class whatever the theme is.
+
+// How much accent is in the glass
+$glass-stain: 0.1;
+// Surfaces with text on them. Text on this passes WCAG AA over a black wallpaper in the light style and over a white
+// one in the dark style.
+$glass-opacity: 0.75;
+
+@function stained($color) {
+    @return #{'mix(#{$color}, @accent_color, #{$glass-stain})'};
+}
+
+@function glass($color) {
+    @return #{'alpha(#{stained($color)}, #{$glass-opacity})'};
+}
+
+// For the parts of the desktop that draw their own translucent surfaces. The dock is so see-through, with no text on
+// it, that it takes more of the accent for the stain to show.
+$dock-stain: 0.3;
+@define-color dock_bg_color #{'mix(#{bg-color(2)}, @accent_color, #{$dock-stain})'};
+@define-color bubble_bg_color #{stained(bg-color(2))};
+
+%glass {
+    backdrop-filter: blur(12px);
+}
+
+popover.background {
+    > arrow,
+    > contents {
+        @extend %glass;
+        background-color: glass(bg-color(2));
+    }
+
+    // The fade over a scrolled menu would be an opaque band
+    > contents undershoot {
+        &.top,
+        &.bottom {
+            background: none;
+        }
+    }
+}
+
+window.glass {
+    &,
+    &.background {
+        background-color: transparent;
+    }
+
+    headerbar:not(.flat),
+    actionbar:not(.flat),
+    .bottom-toolbar:not(.flat),
+    menubar {
+        @extend %glass;
+        background-color: glass('@color_primary');
+    }
+
+    // A sidebar and the header beside it are one pane of glass, with no seam between them: the same tone, no corner,
+    // the same gradient and no corner, with one faint divider the whole way up. The window's own corners are on the far
+    // sides.
+    .sidebar-pane,
+    .sidebar,
+    .source-list {
+        &:dir(ltr) {
+            border-right: 1px solid #{'alpha(@borders, 0.4)'};
+        }
+
+        &:dir(rtl) {
+            border-left: 1px solid #{'alpha(@borders, 0.4)'};
+        }
+
+        // A paned's separator takes a pixel of its own, where the wallpaper would show through unblurred
+        & ~ separator {
+            background-image: none;
+            margin-right: -9px;
+        }
+
+        & ~ headerbar,
+        & ~ * headerbar {
+            &:not(.flat) {
+                background-color: glass(bg-color(3));
+                // Only the line along the top, and the one that divides it from the content below
+                box-shadow:
+                    inset 0 1px 0 0 #{'alpha(@highlight_color, 0.3)'},
+                    0 1px 0 0 #{'alpha(@borders, 0.6)'};
+            }
+
+            &:dir(ltr) {
+                border-top-left-radius: 0;
+            }
+
+            &:dir(rtl) {
+                border-top-right-radius: 0;
+            }
+        }
+
+        // The sidebar's own header shows the sidebar's glass rather than painting a second layer of it, under the same
+        // gradient as the header beside it
+        headerbar {
+            @extend %outset-background;
+            background-color: transparent;
+            box-shadow: inset 0 1px 0 0 #{'alpha(@highlight_color, 0.3)'};
+
+            &:dir(ltr) {
+                border-top-right-radius: 0;
+            }
+
+            &:dir(rtl) {
+                border-top-left-radius: 0;
+            }
+        }
+    }
+
+    .sidebar-pane,
+    .sidebar,
+    .source-list {
+        &,
+        &.view {
+            @extend %glass;
+            background-color: glass(bg-color(3));
+        }
+
+        // One layer of glass, however deep the list is
+        list,
+        .view {
+            background-color: transparent;
+        }
+    }
+}
+
+// Solid, with no stain, when high contrast is asked for
+@media (prefers-contrast: more) {
+    popover.background {
+        > arrow,
+        > contents {
+            backdrop-filter: none;
+            background-color: bg-color(2);
+        }
+    }
+
+    window.glass {
+        &,
+        &.background {
+            background-color: bg-color(2);
+        }
+
+        headerbar:not(.flat),
+        actionbar:not(.flat),
+        .bottom-toolbar:not(.flat),
+        menubar {
+            backdrop-filter: none;
+            background-color: #{'@color_primary'};
+        }
+
+        .sidebar-pane,
+        .sidebar,
+        .source-list {
+            &,
+            &.view {
+                backdrop-filter: none;
+                background-color: bg-color(3);
+            }
+        }
+    }
+
+    @define-color dock_bg_color #{'' + bg-color(2)};
+    @define-color bubble_bg_color #{'' + bg-color(2)};
+}

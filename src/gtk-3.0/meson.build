@@ -39,23 +39,26 @@ foreach variant : variants
 
     dest_theme_dir = get_option('datadir') / 'themes' / variant_project_name
 
-    meson.add_install_script (install_exec,
-        variant_target.full_path(),
-        dest_theme_dir / 'gtk-3.0' / 'gtk.css'
-    )
+    # GTK 3 apps look the same in Stained Glass, which needs their files under its theme name too
+    foreach theme_dir : [ dest_theme_dir, dest_theme_dir + '-glass' ]
+        meson.add_install_script (install_exec,
+            variant_target.full_path(),
+            theme_dir / 'gtk-3.0' / 'gtk.css'
+        )
 
-    meson.add_install_script (install_exec,
-        variant_dark_target.full_path(),
-        dest_theme_dir / 'gtk-3.0' / 'gtk-dark.css'
-    )
+        meson.add_install_script (install_exec,
+            variant_dark_target.full_path(),
+            theme_dir / 'gtk-3.0' / 'gtk-dark.css'
+        )
 
-    install_data(
-        ['plank' / 'dock.theme', 'plank' / 'dock-dark.theme'],
-        install_dir: dest_theme_dir,
-        rename: ['plank' / 'dock.theme', 'plank-dark' / 'dock.theme']
-    )
+        install_data(
+            ['plank' / 'dock.theme', 'plank' / 'dock-dark.theme'],
+            install_dir: theme_dir,
+            rename: ['plank' / 'dock.theme', 'plank-dark' / 'dock.theme']
+        )
 
-    install_subdir([
-        'assets',
-    ], install_dir: dest_theme_dir / 'gtk-3.0' )
+        install_subdir([
+            'assets',
+        ], install_dir: theme_dir / 'gtk-3.0' )
+    endforeach
 endforeach
