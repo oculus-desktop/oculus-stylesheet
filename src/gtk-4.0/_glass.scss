@@ -48,10 +48,23 @@ popover.background {
     }
 }
 
+// For an app's header bar in its own colour, which the app styles itself: closer to solid than a neutral bar, and
+// unstained. The shade makes up some of the contrast white text on it loses over a bright wallpaper.
+:root {
+    --brand-glass-opacity: 60%;
+    --brand-glass-shade: 8%;
+    --brand-glass-filter: blur(12px);
+}
+
 window.glass {
     &,
     &.background {
         background-color: transparent;
+    }
+
+    // A Granite.ToolBox window is see-through for its sidebar, so its pages keep a solid background
+    toolbox:not(.sidebar) > .page {
+        background-color: #{'' + bg-color(2)};
     }
 
     headerbar:not(.flat),
@@ -186,6 +199,12 @@ window.glass {
 
 // Solid, with no stain, when high contrast is asked for
 @media (prefers-contrast: more) {
+    :root {
+        --brand-glass-opacity: 100%;
+        --brand-glass-shade: 0%;
+        --brand-glass-filter: none;
+    }
+
     popover.background {
         > arrow,
         > contents {
