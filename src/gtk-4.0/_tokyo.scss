@@ -573,6 +573,7 @@ scale:focus-visible > trough > slider {
 list > row.activatable:hover,
 listview > row.activatable:hover,
 .navigation-sidebar > row:hover,
+.sidebar list > row.activatable:hover,
 gridview > child.activatable:hover {
     background-color: f(0.08);
     outline: 1px solid f(0.25);
@@ -582,7 +583,9 @@ gridview > child.activatable:hover {
 list > row:selected,
 listview > row:selected,
 .navigation-sidebar > row:selected,
-.navigation-sidebar > row:selected:hover {
+.navigation-sidebar > row:selected:hover,
+.sidebar row:selected,
+.sidebar-pane row:selected {
     background-color: f(0.18);
     color: $tokyo-dim;
 }
