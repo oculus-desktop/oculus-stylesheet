@@ -142,53 +142,6 @@ checkbutton radio:indeterminate {
     }
 }
 
-// Focus, as Omarchy draws it for Tokyo Night: a 1px line in the text color at a quarter strength and a faint wash of it,
-// the same as under the pointer. No accent color, no glow, nothing outside the control.
-$focus-ring: rgba($tokyo-dim, 0.25);
-$focus-fill: rgba($tokyo-dim, 0.08);
-
-button:focus-visible,
-button.toggle:focus-visible,
-button.suggested-action:focus-visible:not(:disabled),
-button.destructive-action:focus-visible:not(:disabled),
-button.suggested:focus-visible,
-button.destructive:focus-visible,
-entry:focus-within,
-spinbutton:focus-within,
-check:focus-visible,
-radio:focus-visible,
-switch:focus-visible {
-    background-image: linear-gradient($focus-fill, $focus-fill);
-    border: 1px solid $focus-ring;
-    box-shadow: none;
-    outline: none;
-}
-
-switch:focus-visible slider {
-    box-shadow: none;
-    outline: none;
-}
-
-scale:focus-visible slider {
-    box-shadow: none;
-    outline: 1px solid $focus-ring;
-    outline-offset: 2px;
-}
-
-listview > row:focus-visible,
-list row:focus-visible,
-listbox row:focus-visible,
-columnview row:focus-visible,
-gridview child:focus-visible,
-flowboxchild:focus-visible,
-tab:focus-visible,
-modelbutton:focus-visible,
-popover.background.menu row:focus-visible {
-    box-shadow: none;
-    outline: 1px solid $focus-ring;
-    outline-offset: -1px;
-}
-
 // Flat: what the stylesheet writes out by hand. Lines stay; Tokyo draws no shadow, on a control or under a
 // window.
 popover.background .menuitem accelerator,
@@ -374,39 +327,309 @@ floating-sheet sheet.notification .draw-area {
     }
 }
 
-// Without bevels, a switch or a slider handle the color of the card it sits on would disappear
-switch {
-    background-color: $tokyo-line;
-    border-color: $tokyo-line;
+// ---- Tokyo controls (generated from the same source in stylesheet and granite) ----
+@function f($alpha) {
+    @return rgba($tokyo-dim, $alpha);
+}
 
-    > slider {
-        background-color: $tokyo-dim;
-        border-color: transparent;
-    }
+// Controls, as Omarchy draws them for Tokyo Night: a wash and a line of the text color. At rest a clear line; under the
+// pointer or the keyboard a fainter line and a deeper wash; chosen, a gray wash and bold text. No accent color.
+button:not(.flat):not(.suggested\-action):not(.destructive\-action):not(.suggested):not(.destructive):not(.image-button),
+button:not(.flat):not(.suggested\-action):not(.destructive\-action):not(.suggested):not(.destructive).image-button.text-button {
+    background-color: f(0.04);
+    background-image: none;
+    border: 1px solid f(0.4);
+    box-shadow: none;
+    color: $tokyo-dim;
+}
 
-    &:checked {
-        background-color: #{"@accent_color"};
-        border-color: #{"@accent_color"};
+button:not(.flat):not(.suggested\-action):not(.destructive\-action):not(.suggested):not(.destructive):not(.image-button):hover,
+button:not(.flat):not(.suggested\-action):not(.destructive\-action):not(.suggested):not(.destructive).image-button.text-button:hover,
+button:not(.flat):not(.suggested\-action):not(.destructive\-action):not(.suggested):not(.destructive):not(.image-button):focus-visible,
+button:not(.flat):not(.suggested\-action):not(.destructive\-action):not(.suggested):not(.destructive).image-button.text-button:focus-visible {
+    background-color: f(0.08);
+    background-image: none;
+    border: 1px solid f(0.25);
+    box-shadow: none;
+    color: $tokyo-dim;
+    outline: none;
+}
 
-        > slider {
-            background-color: $on-accent;
-        }
+button:not(.flat):not(.suggested\-action):not(.destructive\-action):not(.suggested):not(.destructive):not(.image-button):active,
+button:not(.flat):not(.suggested\-action):not(.destructive\-action):not(.suggested):not(.destructive).image-button.text-button:active {
+    background-color: f(0.22);
+    box-shadow: none;
+}
+
+button:not(.flat):not(.suggested\-action):not(.destructive\-action):not(.suggested):not(.destructive):not(.image-button):checked,
+button:not(.flat):not(.suggested\-action):not(.destructive\-action):not(.suggested):not(.destructive).image-button.text-button:checked {
+    background-color: f(0.18);
+    border: 1px solid f(0.4);
+    box-shadow: none;
+    font-weight: bold;
+}
+
+button:not(.flat):not(.suggested\-action):not(.destructive\-action):not(.suggested):not(.destructive):not(.image-button):disabled,
+button:not(.flat):not(.suggested\-action):not(.destructive\-action):not(.suggested):not(.destructive).image-button.text-button:disabled {
+    background-color: transparent;
+    border-color: f(0.2);
+}
+
+button.text-button:not(.flat),
+dropdown > button.toggle {
+    min-height: 15px;
+    padding: 6px 10px;
+}
+
+button.flat:hover,
+button.image-button:not(.text-button):hover {
+    background-color: f(0.08);
+}
+
+button.flat:checked,
+button.image-button:not(.text-button):checked {
+    background-color: f(0.18);
+}
+
+// Choices beside each other are separate chips
+.linked:not(.vertical) > button.toggle:not(.flat):not(.x):not(.y) {
+    border-style: solid;
+    border-width: 1px;
+    margin: 0 3px;
+}
+
+.linked:not(.vertical) > button.toggle:not(.flat):not(.x):not(.y):first-child {
+    margin-left: 0;
+}
+
+.linked:not(.vertical) > button.toggle:not(.flat):not(.x):not(.y):last-child {
+    margin-right: 0;
+}
+
+// What is made of buttons without looking like one
+windowcontrols > button:not(.flat):not(.suggested\-action):not(.destructive\-action):not(.suggested):not(.destructive):not(.image-button),
+windowcontrols > button:not(.flat):not(.suggested\-action):not(.destructive\-action):not(.suggested):not(.destructive).image-button.text-button,
+spinbutton > button:not(.flat):not(.suggested\-action):not(.destructive\-action):not(.suggested):not(.destructive):not(.image-button),
+spinbutton > button:not(.flat):not(.suggested\-action):not(.destructive\-action):not(.suggested):not(.destructive).image-button.text-button,
+columnview > header > button:not(.flat):not(.suggested\-action):not(.destructive\-action):not(.suggested):not(.destructive):not(.image-button),
+columnview > header > button:not(.flat):not(.suggested\-action):not(.destructive\-action):not(.suggested):not(.destructive).image-button.text-button,
+treeview > header > button:not(.flat):not(.suggested\-action):not(.destructive\-action):not(.suggested):not(.destructive):not(.image-button),
+treeview > header > button:not(.flat):not(.suggested\-action):not(.destructive\-action):not(.suggested):not(.destructive).image-button.text-button {
+    background-color: transparent;
+    border-color: transparent;
+    font-weight: inherit;
+}
+
+entry:not(.flat),
+spinbutton:not(.flat) {
+    background-color: f(0.04);
+    background-image: none;
+    border: 1px solid f(0.4);
+    box-shadow: none;
+}
+
+entry:not(.flat) {
+    min-height: 29px;
+    padding: 0 5px;
+}
+
+entry:not(.flat):hover,
+entry:not(.flat):focus-within,
+spinbutton:not(.flat):hover,
+spinbutton:not(.flat):focus-within {
+    background-color: f(0.08);
+    border: 1px solid f(0.25);
+    box-shadow: none;
+    outline: none;
+}
+
+dropdown > button arrow,
+combobox button arrow {
+    min-height: 12px;
+    min-width: 12px;
+    -gtk-icon-source: url("data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2212%22%20height%3D%2212%22%3E%3Cpath%20d%3D%22M2.5%204.5%206%208l3.5-3.5%22%20fill%3D%22none%22%20stroke%3D%22%234c5478%22%20stroke-width%3D%221.4%22/%3E%3C/svg%3E");
+}
+
+@media (prefers-color-scheme: dark) {
+    dropdown > button arrow,
+    combobox button arrow {
+        -gtk-icon-source: url("data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2212%22%20height%3D%2212%22%3E%3Cpath%20d%3D%22M2.5%204.5%206%208l3.5-3.5%22%20fill%3D%22none%22%20stroke%3D%22%23a9b1d6%22%20stroke-width%3D%221.4%22/%3E%3C/svg%3E");
     }
 }
 
-scale > trough > slider {
-    background-color: $tokyo-dim;
+checkbutton:not(.accen\t):not(.color\-button) > check,
+checkbutton:not(.accen\t):not(.color\-button) > radio {
+    background-color: f(0.04);
+    background-image: none;
+    border: 1px solid f(0.4);
+    box-shadow: none;
+}
+
+checkbutton:not(.accen\t):not(.color\-button) > check:hover,
+checkbutton:not(.accen\t):not(.color\-button) > check:focus-visible,
+checkbutton:not(.accen\t):not(.color\-button) > radio:hover,
+checkbutton:not(.accen\t):not(.color\-button) > radio:focus-visible {
+    background-color: f(0.08);
+    border: 1px solid f(0.25);
+    box-shadow: none;
+    outline: none;
+}
+
+checkbutton:not(.accen\t):not(.color\-button) > check:checked,
+checkbutton:not(.accen\t):not(.color\-button) > check:indeterminate,
+checkbutton:not(.accen\t):not(.color\-button) > radio:checked,
+checkbutton:not(.accen\t):not(.color\-button) > radio:indeterminate {
+    background-color: f(0.18);
+    color: $tokyo-dim;
+}
+
+// A switch: the knob sits inside its track, and stays gray when on. The box around it under the pointer is Omarchy's;
+// the keyboard gets it too, so that there is something to see.
+switch,
+switch:checked {
+    background-color: f(0.04);
+    background-image: none;
+    border: 1px solid f(0.4);
+    box-shadow: none;
+    padding: 0;
+}
+
+switch > slider,
+switch:checked > slider,
+switch:disabled > slider {
+    background-color: mix($tokyo-dim, black, 80%);
+    background-image: none;
+    border: none;
+    box-shadow: none;
+    margin: 2px;
+    min-height: 16px;
+    min-width: 16px;
+}
+
+switch:checked,
+switch:checked:not(.mode\-switch):not(:backdrop),
+switch:checked:backdrop:not(.mode\-switch) {
+    background-color: f(0.18);
     border-color: transparent;
 }
 
-// A chosen button among others stands out by the selection color, having no bevel to be pressed into
-button.toggle:checked,
-.linked > button:checked {
-    background-color: $tokyo-selection;
-    border-color: #{"@accent_color"};
+switch:checked > slider {
+    background-color: $tokyo-dim;
 }
 
+switch:hover,
+switch:focus-visible {
+    background-image: none;
+    outline: 1px solid f(0.25);
+    outline-offset: 5px;
+}
+
+switch:focus-visible > slider {
+    box-shadow: none;
+    outline: none;
+}
+
+// A slider: a thin rounded track with no line around it, and a round knob
+scale > trough {
+    background-color: f(0.18);
+    background-image: none;
+    border: none;
+    border-radius: 99px;
+    box-shadow: none;
+    min-height: 4px;
+    min-width: 4px;
+}
+
+scale > trough > highlight {
+    background-color: $tokyo-dim;
+    background-image: none;
+    border: none;
+    border-radius: 99px;
+    box-shadow: none;
+    min-height: 4px;
+    min-width: 4px;
+}
+
+scale > trough > slider,
+scale > trough > slider:hover,
+scale > trough > slider:active {
+    background-color: $tokyo-dim;
+    background-image: none;
+    border: 2px solid $tokyo-page;
+    border-radius: 99px;
+    box-shadow: none;
+    margin: -5px;
+    min-height: 10px;
+    min-width: 10px;
+}
+
+scale:focus-visible > trough > slider {
+    box-shadow: none;
+    outline: 1px solid f(0.25);
+    outline-offset: 2px;
+}
+
+// Rows
+list > row.activatable:hover,
+listview > row.activatable:hover,
+.navigation-sidebar > row:hover,
+gridview > child.activatable:hover {
+    background-color: f(0.08);
+    outline: 1px solid f(0.25);
+    outline-offset: -1px;
+}
+
+list > row:selected,
+listview > row:selected,
+.navigation-sidebar > row:selected,
+.navigation-sidebar > row:selected:hover {
+    background-color: f(0.18);
+    color: $tokyo-dim;
+}
+
+list > row:focus-visible,
+listview > row:focus-visible,
+.navigation-sidebar > row:focus-visible,
+columnview row:focus-visible,
+gridview > child:focus-visible,
+flowboxchild:focus-visible,
+tab:focus-visible,
+modelbutton:focus-visible,
+popover.background.menu row:focus-visible {
+    box-shadow: none;
+    outline: 1px solid f(0.25);
+    outline-offset: -1px;
+}
+
+.navigation-sidebar > row {
+    min-height: 32px;
+}
+
+.navigation-sidebar > row > label:first-child:last-child {
+    padding: 0 10px;
+}
+
+// Stronger lines and washes where asked for
 @media (prefers-contrast: more) {
+    button:not(.flat):not(.suggested\-action):not(.destructive\-action):not(.suggested):not(.destructive):not(.image-button),
+button:not(.flat):not(.suggested\-action):not(.destructive\-action):not(.suggested):not(.destructive).image-button.text-button,
+    entry:not(.flat),
+    spinbutton:not(.flat),
+    checkbutton > check,
+    checkbutton > radio,
+    switch {
+        border-color: $tokyo-dim;
+    }
+
+    button:not(.flat):not(.suggested\-action):not(.destructive\-action):not(.suggested):not(.destructive):not(.image-button):checked,
+button:not(.flat):not(.suggested\-action):not(.destructive\-action):not(.suggested):not(.destructive).image-button.text-button:checked,
+    list > row:selected,
+    listview > row:selected,
+    .navigation-sidebar > row:selected,
+    switch:checked {
+        background-color: f(0.35);
+    }
+
     button:focus-visible,
     entry:focus-within,
     spinbutton:focus-within,
@@ -414,7 +637,7 @@ button.toggle:checked,
     radio:focus-visible,
     switch:focus-visible,
     row:focus-visible,
-    scale:focus-visible slider {
+    scale:focus-visible > trough > slider {
         outline: 2px solid $tokyo-dim;
     }
 }
