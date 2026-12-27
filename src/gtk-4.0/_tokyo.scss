@@ -58,6 +58,12 @@ $on-accent: #ffffff;
 :root {
     --window-radius: 0px;
     --control-radius: 0px;
+    // Flat: what the desktop's own apps draw under things that lift or press in the other themes is a line or nothing
+    --dock-shadow: 0 0 0 1px #{$tokyo-line};
+    --dock-item-shadow: 0 0 0 1px #{$tokyo-line};
+    --bubble-shadow: 0 0 0 1px #{$tokyo-line};
+    --float-shadow: 0 0 0 1px #{$tokyo-line};
+    --flat-shadow: none;
     // The dock and notifications are solid, where the other themes leave them see-through
     --dock-background: #{$tokyo-side};
     --dock-opacity: 1;
@@ -132,6 +138,131 @@ checkbutton radio:indeterminate {
     headerbar:backdrop {
         background: none;
         box-shadow: none;
+    }
+}
+
+// Flat: what the stylesheet writes out by hand. Lines and focus rings stay, as does the shadow that lifts a window off
+// the ones behind it.
+.badge {
+    background: $error-color;
+    box-shadow: none;
+    color: $on-accent;
+    text-shadow: none;
+}
+
+.linked button.flat.destructive-action:not(:disabled),
+.linked .sidebar popover.emoji-picker .emoji-toolbar button.destructive-action:not(:disabled),
+headerbar .title,
+.app-notification box > label,
+tooltip.background label {
+    text-shadow: none;
+    -gtk-icon-shadow: none;
+}
+
+check:checked,
+radio:checked,
+check:checked:backdrop:not(:disabled):not(.colorbutton),
+radio:checked:backdrop:not(:disabled):not(.colorbutton),
+check:disabled,
+radio:disabled,
+headerbar windowcontrols button,
+headerbar .image-button,
+headerbar .mode-switch,
+colorchooser colorswatch.dark overlay,
+colorchooser colorswatch.light overlay {
+    -gtk-icon-shadow: none;
+}
+
+check:disabled,
+radio:disabled {
+    box-shadow: none;
+}
+
+@each $name in red, strawberry, orange, yellow, banana, green, lime, blue, blueberry, purple, grape, brown, cocoa, mint,
+    pink, bubblegum, slate, latte {
+    .color-button.#{$name} check,
+    .color-button.#{$name} radio {
+        -gtk-icon-shadow: none;
+    }
+}
+
+.csd headerbar,
+.csd headerbar:backdrop,
+bottom-sheet sheet headerbar,
+bottom-sheet sheet headerbar:backdrop,
+floating-sheet sheet headerbar,
+floating-sheet sheet headerbar:backdrop,
+toolbarview revealer.top-bar.raised,
+toolbarview revealer.top-bar.raised:backdrop,
+toolbarview revealer.top-bar.raised.border {
+    box-shadow: 0 1px 0 0 $tokyo-line;
+}
+
+actionbar,
+actionbar:backdrop,
+.bottom-toolbar,
+.bottom-toolbar:backdrop,
+toolbarview revealer.bottom-bar.raised.border {
+    box-shadow: 0 -1px 0 0 $tokyo-line;
+}
+
+tabbar .box,
+tabbar .bottom.box,
+tabbar .right.box,
+tabbar .left.box,
+notebook header,
+notebook header.bottom,
+notebook header.right,
+notebook header.left,
+toolbarview revealer.top-bar tabbar .box,
+viewswitcherbar revealer > box viewswitcher button:not(:checked):hover:not(:backdrop) {
+    background-image: none;
+}
+
+popover.background.menu > contents row accelerator,
+popover.background modelbutton accelerator,
+list.boxed-list,
+scale highlight,
+scale trough,
+.storage-bar .trough {
+    box-shadow: none;
+}
+
+scale slider,
+scale slider:backdrop,
+switch slider,
+switch:disabled slider,
+switch:checked:not(.mode-switch):not(:backdrop) slider {
+    box-shadow: none;
+}
+
+accelerator,
+.keycap,
+window.notification .draw-area,
+bottom-sheet sheet.notification .draw-area,
+floating-sheet sheet.notification .draw-area {
+    box-shadow: 0 0 0 1px $tokyo-line;
+}
+
+.storage-bar {
+    $blocks: ("app": $GRAPE_500, "audio": $ORANGE_500, "files": $BLUEBERRY_500, "photo": $BANANA_500, "video": $STRAWBERRY_500);
+
+    .fill-block {
+        background-image: none;
+        background-color: $tokyo-dim;
+    }
+
+    .fill-block.empty-block,
+    .fill-block.unused {
+        background-image: none;
+        background-color: $tokyo-line;
+    }
+
+    @each $kind, $color in $blocks {
+        .fill-block.#{$kind} {
+            background-image: none;
+            background-color: $color;
+        }
     }
 }
 

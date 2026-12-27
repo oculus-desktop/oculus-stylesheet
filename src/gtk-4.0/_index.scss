@@ -129,6 +129,11 @@ $warning-icon-color: mix($BANANA_700, $BANANA_900, $weight: 50%);
 $insensitive-fg-color: mix($fg-color, bg_color(2), $weight: 50%);
 
 @function shadow($level) {
+    // Tokyo is flat: no shadow under a control or a card, and no bevel on it
+    @if $theme == "tokyo" and $level < 3 {
+        @return 0 0 transparent;
+    }
+
     @if $color-scheme == "light" {
         @if $level == 1 {
             @return
@@ -173,6 +178,11 @@ $insensitive-fg-color: mix($fg-color, bg_color(2), $weight: 50%);
 }
 
 @function inset-shadow($state: "") {
+    // Tokyo is flat: no shadow under a control or a card, and no bevel on it
+    @if $theme == "tokyo" {
+        @return 0 0 transparent;
+    }
+
     @if $state == "disabled" {
         @return
             0 1px 0 0 #{'alpha(@highlight_color, 0.3)'},
@@ -186,6 +196,11 @@ $insensitive-fg-color: mix($fg-color, bg_color(2), $weight: 50%);
 }
 
 @function outset-highlight($sides: "full") {
+    // Tokyo is flat: no shadow under a control or a card, and no bevel on it
+    @if $theme == "tokyo" {
+        @return 0 0 transparent;
+    }
+
     $highlight:
         inset 1px 0 0 0 #{'alpha(@highlight_color, 0.07)'},
         inset -1px 0 0 0 #{'alpha(@highlight_color, 0.07)'};
@@ -206,6 +221,11 @@ $insensitive-fg-color: mix($fg-color, bg_color(2), $weight: 50%);
 }
 
 @function outset-shadow($level) {
+    // Tokyo is flat: no shadow under a control or a card, and no bevel on it
+    @if $theme == "tokyo" {
+        @return 0 0 transparent;
+    }
+
     @if $level == 1 {
         @return 0 1px 1px rgba(black, 0.05);
     } @else if $level == 2 {
