@@ -64,6 +64,7 @@ $on-accent: #ffffff;
     --bubble-shadow: 0 0 0 1px #{$tokyo-line};
     --float-shadow: 0 0 0 1px #{$tokyo-line};
     --flat-shadow: none;
+    --focus-outline: 1px solid #{rgba($tokyo-dim, 0.25)};
     // The dock and notifications are solid, where the other themes leave them see-through
     --dock-background: #{$tokyo-side};
     --dock-opacity: 1;
@@ -141,8 +142,81 @@ checkbutton radio:indeterminate {
     }
 }
 
-// Flat: what the stylesheet writes out by hand. Lines and focus rings stay, as does the shadow that lifts a window off
-// the ones behind it.
+// Focus, as Omarchy draws it for Tokyo Night: a 1px line in the text color at a quarter strength and a faint wash of it,
+// the same as under the pointer. No accent color, no glow, nothing outside the control.
+$focus-ring: rgba($tokyo-dim, 0.25);
+$focus-fill: rgba($tokyo-dim, 0.08);
+
+button:focus-visible,
+button.toggle:focus-visible,
+button.suggested-action:focus-visible:not(:disabled),
+button.destructive-action:focus-visible:not(:disabled),
+button.suggested:focus-visible,
+button.destructive:focus-visible,
+entry:focus-within,
+spinbutton:focus-within,
+check:focus-visible,
+radio:focus-visible,
+switch:focus-visible {
+    background-image: linear-gradient($focus-fill, $focus-fill);
+    border: 1px solid $focus-ring;
+    box-shadow: none;
+    outline: none;
+}
+
+switch:focus-visible slider {
+    box-shadow: none;
+    outline: none;
+}
+
+scale:focus-visible slider {
+    box-shadow: none;
+    outline: 1px solid $focus-ring;
+    outline-offset: 2px;
+}
+
+listview > row:focus-visible,
+list row:focus-visible,
+listbox row:focus-visible,
+columnview row:focus-visible,
+gridview child:focus-visible,
+flowboxchild:focus-visible,
+tab:focus-visible,
+modelbutton:focus-visible,
+popover.background.menu row:focus-visible {
+    box-shadow: none;
+    outline: 1px solid $focus-ring;
+    outline-offset: -1px;
+}
+
+// Flat: what the stylesheet writes out by hand. Lines stay; Tokyo draws no shadow, on a control or under a
+// window.
+popover.background .menuitem accelerator,
+popover.background modelbutton accelerator,
+popover.background.menu > contents row accelerator {
+    box-shadow: none;
+}
+
+.sidebar popover.emoji-picker .emoji-toolbar .linked button.destructive-action:not(:disabled) {
+    text-shadow: none;
+    -gtk-icon-shadow: none;
+}
+
+navigation-view > shadow {
+    &.left,
+    &.right,
+    &.up,
+    &.down {
+        background-image: none;
+    }
+}
+
+toolbarview .messagedialog .response-area button.top-bar,
+toolbarview .messagedialog .response-area button.top-bar:backdrop,
+toolbarview .messagedialog .response-area button.top-bar.border {
+    box-shadow: 0 1px 0 0 $tokyo-line;
+}
+
 .badge {
     background: $error-color;
     box-shadow: none;
@@ -330,4 +404,17 @@ button.toggle:checked,
 .linked > button:checked {
     background-color: $tokyo-selection;
     border-color: #{"@accent_color"};
+}
+
+@media (prefers-contrast: more) {
+    button:focus-visible,
+    entry:focus-within,
+    spinbutton:focus-within,
+    check:focus-visible,
+    radio:focus-visible,
+    switch:focus-visible,
+    row:focus-visible,
+    scale:focus-visible slider {
+        outline: 2px solid $tokyo-dim;
+    }
 }
