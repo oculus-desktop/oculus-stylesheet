@@ -116,6 +116,15 @@ checkbutton radio:indeterminate {
     -gtk-icon-shadow: none;
 }
 
+// Omarchy draws its bar, menus and notifications in its monospace font, and apps in the interface font
+panel,
+popover.indicator,
+window.notification,
+window.confirmation,
+dock-window tooltip {
+    font-family: "JetBrains Mono", monospace;
+}
+
 // A flat window has no bar of its own: the page runs to the top, and the sidebar beside it is the darker pane
 .background.glass-pane {
     background-color: $tokyo-page;
