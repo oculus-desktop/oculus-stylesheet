@@ -11,6 +11,8 @@ $glass-stain: 0.1;
 // Surfaces with text on them. Text on this passes WCAG AA over a black wallpaper in the light style and over a white
 // one in the dark style.
 $glass-opacity: 0.75;
+// The page of a flat window, which is mostly text: denser than the bars and sidebars
+$page-opacity: 0.88;
 
 @function stained($color) {
     @return #{'mix(#{$color}, @accent_color, #{$glass-stain})'};
@@ -131,6 +133,55 @@ window.glass {
             background-color: transparent;
         }
     }
+
+    // A flat window has no bar of its own, so the page and its header are one pane of glass, stained like the sidebar
+    // and denser. An app marks such a page `glass-pane` beside `background`, so a theme without these rules still
+    // paints it solid.
+    .background.glass-pane {
+        @extend %glass;
+        background-color: #{'alpha(#{stained(bg-color(3))}, #{$page-opacity})'};
+
+        // Lists and views are the pane itself, however they are built. Document text keeps its own background.
+        .view:not(textview),
+        list,
+        listview,
+        columnview,
+        columnview > header > button,
+        gridview {
+            background-color: transparent;
+        }
+
+        .background:not(popover):not(tooltip) {
+            background-color: transparent;
+            backdrop-filter: none;
+        }
+
+        // What stands on the pane is a faint see-through tint rather than a solid block
+        .card,
+        list.boxed-list,
+        list.card,
+        entry,
+        spinbutton,
+        dropdown > button {
+            background-color: #{'alpha(#{bg-color(1)}, 0.5)'};
+        }
+
+        windowcontrols button,
+        columnview > header > button {
+            background-color: transparent;
+        }
+    }
+
+    // The bars of that pane, and of the sidebar beside it, have nothing of their own
+    .background.glass-pane,
+    .sidebar.glass-pane {
+        headerbar,
+        headerbar:backdrop {
+            background: none;
+            backdrop-filter: none;
+            box-shadow: none;
+        }
+    }
 }
 
 // Solid, with no stain, when high contrast is asked for
@@ -165,6 +216,11 @@ window.glass {
                 backdrop-filter: none;
                 background-color: bg-color(3);
             }
+        }
+
+        .background.glass-pane {
+            backdrop-filter: none;
+            background-color: bg-color(3);
         }
     }
 
