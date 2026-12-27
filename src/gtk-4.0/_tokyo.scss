@@ -58,6 +58,9 @@ $on-accent: #ffffff;
 :root {
     --window-radius: 0px;
     --control-radius: 0px;
+    // The dock and notifications are solid, where the other themes leave them see-through
+    --dock-background: #{$tokyo-side};
+    --bubble-background: #{$tokyo-card};
 }
 
 popover.background {
