@@ -11,13 +11,13 @@ colorchooser {
 
         &.top {
             border-top-width: 1px;
-            border-top-left-radius: rem(3px);
-            border-top-right-radius: rem(3px);
+            border-top-left-radius: radius(rem(3px));
+            border-top-right-radius: radius(rem(3px));
 
             overlay {
                 border-top-width: 1px;
-                border-top-left-radius: $overlay-radius;
-                border-top-right-radius: $overlay-radius;
+                border-top-left-radius: radius($overlay-radius);
+                border-top-right-radius: radius($overlay-radius);
 
                 @if $color-scheme == "dark" {
                     box-shadow: outset-highlight("top");
@@ -27,8 +27,8 @@ colorchooser {
 
         &.bottom {
             border-bottom-width: 1px;
-            border-bottom-left-radius: rem(3px);
-            border-bottom-right-radius: rem(3px);
+            border-bottom-left-radius: radius(rem(3px));
+            border-bottom-right-radius: radius(rem(3px));
 
             @if $color-scheme == "dark" {
                 box-shadow: outset-shadow(3);
@@ -36,8 +36,8 @@ colorchooser {
 
             overlay {
                 border-bottom-width: 1px;
-                border-bottom-left-radius: $overlay-radius;
-                border-bottom-right-radius: $overlay-radius;
+                border-bottom-left-radius: radius($overlay-radius);
+                border-bottom-right-radius: radius($overlay-radius);
 
                 @if $color-scheme == "dark" {
                     box-shadow: outset-highlight("bottom");
@@ -72,14 +72,14 @@ colorchooser {
     /*Value and Custom shades*/
     grid:nth-child(2) colorswatch,
     box box colorswatch {
-        border-radius: rem(3px);
+        border-radius: radius(rem(3px));
 
         @if $color-scheme == "dark" {
             box-shadow: outset-shadow(3);
         }
 
         overlay {
-            border-radius: $overlay-radius;
+            border-radius: radius($overlay-radius);
             border-width: 1px;
 
             @if $color-scheme == "dark" {

@@ -6,7 +6,7 @@
 
     button.flat.image-button {
         background: $fg-color;
-        border-radius: 50%;
+        border-radius: radius(50%);
         padding: rem(4px);
     }
 

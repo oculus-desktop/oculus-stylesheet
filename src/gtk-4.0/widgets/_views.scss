@@ -8,7 +8,7 @@ frame,
 }
 
 iconview.view.cell {
-    border-radius: rem(3px);
+    border-radius: radius(rem(3px));
 
     &:selected {
         background: rgba($fg-color, 0.15);
@@ -21,7 +21,7 @@ iconview.view.cell {
 
 gridview child,
 flowboxchild {
-    border-radius: rem(3px);
+    border-radius: radius(rem(3px));
 
     &:focus-visible,
     &:selected {
@@ -57,7 +57,7 @@ scrolledwindow.terminal viewport {
 
 .terminal {
     background-color: #252e32;
-    border-radius: rem(3px);
+    border-radius: radius(rem(3px));
     color: #94a3a5;
     font-family: monospace;
 
@@ -70,5 +70,5 @@ scrolledwindow.terminal viewport {
 rubberband {
     background-color: #{'alpha(@accent_color, 0.15)'};
     border: 1px solid #{'alpha(@accent_color, 0.5)'};
-    border-radius: rem(3px);
+    border-radius: radius(rem(3px));
 }

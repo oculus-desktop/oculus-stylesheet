@@ -35,7 +35,7 @@ scale {
     slider {
         @extend %outset-background;
         background-color: bg-color(0);
-        border-radius: rem(12px);
+        border-radius: radius(rem(12px));
         box-shadow:
             outset-highlight(),
             0 0 0 1px $border-color,
@@ -60,7 +60,7 @@ scale {
 
     trough {
         border: 1px solid $border-color;
-        border-radius: rem(12px);
+        border-radius: radius(rem(12px));
         background-color: rgba(black, 0.05);
         box-shadow:
             inset 0 0 0 1px rgba(black, 0.03),
@@ -150,14 +150,14 @@ scale {
     &.horizontal {
         highlight.top,
         fill.top {
-            border-radius: rem(12px) 0 0 rem(12px);
+            border-radius: radius((rem(12px) 0 0 rem(12px)));
             // Account for border width
             margin: -1px 0 -1px -1px;
         }
 
         highlight.bottom,
         fill.bottom {
-            border-radius: 0 rem(12px) rem(12px) 0;
+            border-radius: radius((0 rem(12px) rem(12px) 0));
             // Account for border width
             margin: -1px -1px -1px 0;
         }
@@ -190,14 +190,14 @@ scale {
     &.vertical {
         highlight.top,
         fill.top {
-            border-radius: rem(12px) rem(12px) 0 0;
+            border-radius: radius((rem(12px) rem(12px) 0 0));
             // Account for border width
             margin: -1px -1px 0 -1px;
         }
 
         highlight.bottom,
         fill.bottom {
-            border-radius: 0 0 rem(12px) rem(12px);
+            border-radius: radius((0 0 rem(12px) rem(12px)));
             // Account for border width
             margin: 0 -1px -1px -1px;
         }

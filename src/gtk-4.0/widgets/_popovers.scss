@@ -75,7 +75,7 @@ popover.background {
     }
 
     > contents {
-        border-radius: rem(6px);
+        border-radius: radius(rem(6px));
 
         header,
         label.h4 {

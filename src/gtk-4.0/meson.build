@@ -87,3 +87,38 @@ foreach variant : variants
         'assets',
     ], install_dir: dest_theme_dir / 'gtk-4.0' )
 endforeach
+
+# Tokyo: the same variant built with Tokyo's palette and square corners, under the theme name <variant>-tokyo
+foreach variant : variants
+    dest_theme_dir = get_option('datadir') / 'themes' / meson.project_name() + '.' + variant + '-tokyo'
+
+    foreach shade : [ '', '-dark' ]
+        tokyo_source = configure_file(
+            input : 'tokyo.scss.in',
+            output : variant + '-tokyo' + shade + '.scss',
+            configuration : {
+                'SOURCE_DIR' : meson.current_source_dir(),
+                'VARIANT' : variant + shade,
+                'ACCENT' : variant
+            }
+        )
+
+        tokyo_target = custom_target(
+            meson.project_name() + '.' + variant + '-tokyo' + shade,
+            input : tokyo_source,
+            output : variant + '-tokyo' + shade + '.css',
+            command : sass_command,
+            depend_files : files('_tokyo.scss', '_index.scss'),
+            build_by_default: true
+        )
+
+        meson.add_install_script (install_exec,
+            tokyo_target.full_path(),
+            dest_theme_dir / 'gtk-4.0' / 'gtk' + shade + '.css'
+        )
+    endforeach
+
+    install_subdir([
+        'assets',
+    ], install_dir: dest_theme_dir / 'gtk-4.0' )
+endforeach

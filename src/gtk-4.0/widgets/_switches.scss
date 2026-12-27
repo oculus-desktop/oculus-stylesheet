@@ -2,7 +2,7 @@ switch {
     background-color: rgba(black, 0.05);
     border: 1px solid $border-color;
     box-shadow: inset-shadow();
-    border-radius: rem(16px);
+    border-radius: radius(rem(16px));
     transition: all duration("in-place") $easing;
 
     @if $color-scheme == "dark" {
@@ -46,7 +46,7 @@ switch {
         @extend %outset-background;
         background-color: bg-color(0);
         background-clip: padding-box;
-        border-radius: 99px;
+        border-radius: radius(99px);
         box-shadow:
             outset-highlight("full"),
             0 0 0 1px $border-color,

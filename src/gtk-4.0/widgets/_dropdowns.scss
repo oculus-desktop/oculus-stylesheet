@@ -9,7 +9,7 @@ dropdown popover {
             &.activatable image:last-child {
                 @extend selection;
 
-                border-radius: rem(8px);
+                border-radius: radius(rem(8px));
                 -gtk-icon-size: rem(12px);
                 margin: 0 rem(6px);
                 min-height: rem(16px);

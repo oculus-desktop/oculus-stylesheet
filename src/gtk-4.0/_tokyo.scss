@@ -1,0 +1,191 @@
+// Tokyo: Tokyo Night in the dark style and a day version of it in the light style. Solid surfaces, square corners, no
+// gradients or bevels. The surfaces, text and lines come from the $tokyo-* colors in _index.scss; this file holds what
+// a change of palette doesn't reach.
+//
+// It is imported after the whole stylesheet, so what it says wins.
+
+// The eleven accents, each retuned to the palette. Every one is readable as text on the page and the cards, and takes
+// $on-accent as a label.
+$tokyo-accents: (
+    "strawberry": (#f7768e, #b63737),
+    "orange": (#ff9e64, #9a5000),
+    "banana": (#e0af68, #7c6037),
+    "lime": (#9ece6a, #526c35),
+    "mint": (#73daca, #0e715d),
+    "blueberry": (#7aa2f7, #2563ba),
+    "bubblegum": (#ff75a0, #c5005f),
+    "grape": (#bb9af7, #7847bd),
+    "cocoa": (#c0a18a, #7a5c48),
+    "latte": (#cfb99a, #756244),
+    "slate": (#8a91b8, #5c638a),
+);
+
+$pair: map-get($tokyo-accents, $accent-name);
+$accent: nth($pair, 2);
+$on-accent: #ffffff;
+
+@if $color-scheme == "dark" {
+    $accent: nth($pair, 1);
+    $on-accent: #16161e;
+}
+
+@define-color accent_color #{$accent};
+@define-color accent_color_100 #{lighten($accent, 20%)};
+@define-color accent_color_300 #{lighten($accent, 8%)};
+@define-color accent_color_500 #{$accent};
+@define-color accent_color_700 #{darken($accent, 10%)};
+@define-color accent_color_900 #{darken($accent, 20%)};
+
+// For the parts of the desktop that draw their own surfaces
+@define-color tokyo_page #{$tokyo-page};
+@define-color tokyo_side #{$tokyo-side};
+@define-color tokyo_card #{$tokyo-card};
+@define-color tokyo_line #{$tokyo-line};
+@define-color tokyo_dim #{$tokyo-dim};
+@define-color tokyo_on_accent #{$on-accent};
+@define-color dock_bg_color #{$tokyo-side};
+@define-color bubble_bg_color #{$tokyo-card};
+@define-color panel_bg_color #{$tokyo-side};
+
+// No bevels: a highlight that isn't there leaves every gradient and inset line flat
+@define-color highlight_color transparent;
+@define-color placeholder_text_color #{$tokyo-dim};
+@define-color menu_separator #{$tokyo-line};
+@define-color menu_separator_shadow transparent;
+@define-color selected_bg_color #{$tokyo-selection};
+@define-color selected_fg_color #{$tokyo-text};
+
+:root {
+    --window-radius: 0px;
+    --control-radius: 0px;
+}
+
+popover.background {
+    > arrow,
+    > contents {
+        background-color: $tokyo-card;
+    }
+}
+
+tooltip.background,
+tooltip > box,
+.card,
+list.card,
+list.boxed-list,
+.toast,
+notification {
+    background-color: $tokyo-card;
+}
+
+button.suggested-action:not(:disabled),
+button.destructive-action:not(:disabled) {
+    &,
+    &:focus-visible {
+        background-image: none;
+        border-color: transparent;
+        color: $on-accent;
+        text-shadow: none;
+        -gtk-icon-shadow: none;
+    }
+}
+
+button.suggested-action:not(:disabled) {
+    background-color: #{"@accent_color"};
+}
+
+button.destructive-action:not(:disabled) {
+    background-color: $error-color;
+}
+
+checkbutton check:checked,
+checkbutton check:indeterminate,
+checkbutton radio:checked,
+checkbutton radio:indeterminate {
+    color: $on-accent;
+    -gtk-icon-shadow: none;
+}
+
+// A flat window has no bar of its own: the page runs to the top, and the sidebar beside it is the darker pane
+.background.glass-pane {
+    background-color: $tokyo-page;
+}
+
+.sidebar.glass-pane {
+    background-color: $tokyo-side;
+
+    &:dir(ltr) {
+        border-right: 1px solid $tokyo-line;
+    }
+
+    &:dir(rtl) {
+        border-left: 1px solid $tokyo-line;
+    }
+}
+
+.background.glass-pane,
+.sidebar.glass-pane {
+    headerbar,
+    headerbar:backdrop {
+        background: none;
+        box-shadow: none;
+    }
+}
+
+// Stronger text and lines, the same shape
+@media (prefers-contrast: more) {
+    $text: #000000;
+    $line: #4c5478;
+
+    @if $color-scheme == "dark" {
+        $text: #ffffff;
+        $line: #a9b1d6;
+    }
+
+    @define-color fg_color #{$text};
+    @define-color text_color #{$text};
+    @define-color theme_fg_color #{$text};
+    @define-color theme_text_color #{$text};
+    @define-color placeholder_text_color #{$text};
+    @define-color tokyo_dim #{$text};
+    @define-color borders #{$line};
+    @define-color tokyo_line #{$line};
+
+    window,
+    .background {
+        color: $text;
+    }
+
+    button,
+    entry,
+    spinbutton,
+    .card,
+    popover.background > contents,
+    tooltip.background {
+        border: 1px solid $line;
+    }
+}
+
+// Without bevels, a switch or a slider handle the color of the card it sits on would disappear
+switch {
+    background-color: $tokyo-line;
+    border-color: $tokyo-line;
+
+    > slider {
+        background-color: $tokyo-dim;
+        border-color: transparent;
+    }
+
+    &:checked {
+        background-color: #{"@accent_color"};
+        border-color: #{"@accent_color"};
+
+        > slider {
+            background-color: $on-accent;
+        }
+    }
+}
+
+scale > trough > slider {
+    background-color: $tokyo-dim;
+    border-color: transparent;
+}

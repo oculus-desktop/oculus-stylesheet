@@ -33,7 +33,7 @@ selection {
 
 .circular {
     // Not  50% because that creates a squished elipse for non-squares widgets
-    border-radius: 9999px;
+    border-radius: radius(9999px);
 }
 
 .error {

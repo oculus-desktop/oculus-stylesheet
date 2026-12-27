@@ -1,6 +1,6 @@
 button {
     background-clip: padding-box;
-    border-radius: rem(3px);
+    border-radius: radius(rem(3px));
     // Explicitly set in case containers override default color
     color: #{'@fg_color'};
     font-weight: 500;
@@ -24,7 +24,7 @@ button {
         }
 
         headerbar & {
-            border-radius: 99px;
+            border-radius: radius(99px);
         }
     }
 
@@ -46,7 +46,7 @@ button {
             outset-shadow(2);
 
         headerbar & {
-            border-radius: rem(3px);
+            border-radius: radius(rem(3px));
         }
 
         &.destructive-action:not(:disabled) {
@@ -192,7 +192,7 @@ button {
     &.color {
         colorswatch,
         overlay {
-            border-radius: rem(2px);
+            border-radius: radius(rem(2px));
         }
     }
 

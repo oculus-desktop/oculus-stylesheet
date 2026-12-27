@@ -2,7 +2,7 @@ levelbar {
     block {
         background-color: #{'@accent_color_300'};
         border: 1px solid $border-color;
-        border-radius: rem(6px);
+        border-radius: radius(rem(6px));
         box-shadow:
             outset-highlight(),
             outset-shadow(1);

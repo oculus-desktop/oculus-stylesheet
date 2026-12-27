@@ -22,7 +22,7 @@ accelerator,
             #{'alpha(@highlight_color, 0.2)'}
         );
     border: 1px solid $toplevel-border-color;
-    border-radius: rem(3px);
+    border-radius: radius(rem(3px));
     box-shadow:
         outset-highlight(),
         inset 0 -1px 0 0 bg-color(4),

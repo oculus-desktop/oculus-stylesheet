@@ -1,10 +1,10 @@
 progressbar {
-    border-radius: rem(2px);
+    border-radius: radius(rem(2px));
 
     progress,
     trough {
         border: 1px solid $border-color;
-        border-radius: rem(2px);
+        border-radius: radius(rem(2px));
     }
 
     progress {
@@ -94,7 +94,7 @@ progressbar {
         trough {
             box-shadow: none;
             border: none;
-            border-radius: rem(6px);
+            border-radius: radius(rem(6px));
             margin: 0;
         }
 

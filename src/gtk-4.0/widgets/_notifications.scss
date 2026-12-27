@@ -1,6 +1,6 @@
 window.notification .draw-area {
     background-color: bg-color(2);
-    border-radius: rem(6px);
+    border-radius: radius(rem(6px));
     box-shadow:
         outset-highlight(),
         0 0 0 1px $toplevel-border-color,

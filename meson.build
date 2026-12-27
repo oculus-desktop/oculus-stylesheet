@@ -16,3 +16,5 @@ outfiles = [
 subdir('data')
 subdir('po')
 subdir('src')
+
+test('tokyo-contrast', find_program('tests/tokyo-contrast.py'), args: [meson.current_build_dir()])

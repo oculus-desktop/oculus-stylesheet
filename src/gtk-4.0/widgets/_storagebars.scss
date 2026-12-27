@@ -20,18 +20,18 @@
         }
 
         &:first-child {
-            border-top-left-radius: rem(3px);
-            border-bottom-left-radius: rem(3px);
+            border-top-left-radius: radius(rem(3px));
+            border-bottom-left-radius: radius(rem(3px));
         }
 
         &:last-child {
-            border-top-right-radius: rem(3px);
-            border-bottom-right-radius: rem(3px);
+            border-top-right-radius: radius(rem(3px));
+            border-bottom-right-radius: radius(rem(3px));
         }
 
         &.legend {
             padding: rem(8px);
-            border-radius: 50%;
+            border-radius: radius(50%);
         }
 
         &.empty-block,

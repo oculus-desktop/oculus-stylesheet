@@ -33,7 +33,7 @@ infobar {
         button {
             &.close.image-button {
                 background: #{'alpha(white, 0.8)'};
-                border-radius: 50%;
+                border-radius: radius(50%);
                 color: inherit;
                 padding: rem(3px);
             }
@@ -87,7 +87,7 @@ infobar {
 
         revealer > box {
             border-width: 1px;
-            border-radius: rem(6px);
+            border-radius: radius(rem(6px));
             box-shadow:
                 outset-highlight(),
                 outset-shadow(2);

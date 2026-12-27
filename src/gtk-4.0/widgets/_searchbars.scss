@@ -11,7 +11,7 @@ searchbar {
 
     button.close {
         background: $fg-color;
-        border-radius: 99px;
+        border-radius: radius(99px);
         color: rgba(bg-color(1), 0.9);
         padding: rem(3px);
 

@@ -39,8 +39,8 @@ foreach variant : variants
 
     dest_theme_dir = get_option('datadir') / 'themes' / variant_project_name
 
-    # GTK 3 apps look the same in Stained Glass, which needs their files under its theme name too
-    foreach theme_dir : [ dest_theme_dir, dest_theme_dir + '-glass' ]
+    # GTK 3 apps look the same in Stained Glass and Tokyo, which need their files under their theme names too
+    foreach theme_dir : [ dest_theme_dir, dest_theme_dir + '-glass', dest_theme_dir + '-tokyo' ]
         meson.add_install_script (install_exec,
             variant_target.full_path(),
             theme_dir / 'gtk-3.0' / 'gtk.css'

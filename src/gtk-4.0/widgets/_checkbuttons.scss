@@ -63,11 +63,11 @@ radio {
 }
 
 check {
-    border-radius: rem(3px);
+    border-radius: radius(rem(3px));
 }
 
 radio {
-    border-radius: 50%;
+    border-radius: radius(50%);
 }
 
 checkbutton {
@@ -79,7 +79,7 @@ checkbutton {
         &:checked {
             background: #{'alpha(@selected_bg_color, 0.4)'};
             border-color: #{'@selected_bg_color'};
-            border-radius: rem(3px);
+            border-radius: radius(rem(3px));
             color: #{'@selected_fg_color'};
 
             &:backdrop {
@@ -98,7 +98,7 @@ checkbutton {
     radio:checked, {
         background-image: none;
         border: 1px solid rgba(black, 0.2);
-        border-radius: 50%;
+        border-radius: radius(50%);
         box-shadow: inset-shadow();
         min-height: rem(12px);
         min-width: rem(12px);

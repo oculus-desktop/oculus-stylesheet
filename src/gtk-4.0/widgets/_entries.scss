@@ -2,7 +2,7 @@
     background-color: bg-color(1);
     background-clip: padding-box;
     border: 1px solid $border-color;
-    border-radius: rem(3px);
+    border-radius: radius(rem(3px));
     box-shadow: inset-shadow("");
     color: #{'@fg_color'};
 
@@ -80,7 +80,7 @@ entry {
 
         > progress {
             background: #{'@accent_color'};
-            border-radius: rem(2px);
+            border-radius: radius(rem(2px));
             min-height: rem(2px);
             min-width: rem(2px);
         }

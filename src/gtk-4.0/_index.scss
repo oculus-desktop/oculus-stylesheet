@@ -1,3 +1,35 @@
+// Which theme is being built. Stained Glass is laid over a finished Watson (_glass.scss); Tokyo changes the palette and
+// squares every corner, so it has to be known from the start.
+$theme: "watson" !default;
+
+// Every corner of a control, window or surface goes through this. Avatars, spinners and app icons keep their shape.
+@function radius($value) {
+    @if $theme == "tokyo" {
+        @return 0;
+    }
+
+    @return $value;
+}
+
+// Tokyo Night in the dark style, a day version of it in the light style
+$tokyo-page: #e1e2e7;
+$tokyo-side: #d0d5e3;
+$tokyo-card: #ececf1;
+$tokyo-line: #a8aecb;
+$tokyo-text: #343b58;
+$tokyo-dim: #4c5478;
+$tokyo-selection: #b7c1e3;
+
+@if $color-scheme == "dark" {
+    $tokyo-page: #1a1b26;
+    $tokyo-side: #16161e;
+    $tokyo-card: #222436;
+    $tokyo-line: #3b4261;
+    $tokyo-text: #c0caf5;
+    $tokyo-dim: #a9b1d6;
+    $tokyo-selection: #283457;
+}
+
 // The default titlebar color
 $titlebar-color: mix($SILVER_100, $SILVER_300, $weight: 30%);
 
@@ -33,8 +65,35 @@ $warning-icon-color: mix($BANANA_700, $BANANA_900, $weight: 50%);
     $warning-icon-color: $BANANA_500;
 }
 
+@if $theme == "tokyo" {
+    $titlebar-color: $tokyo-side;
+    $fg-color: $tokyo-text;
+    $toplevel-border-color: $tokyo-line;
+    $border-color: $tokyo-line;
+
+    $error-color: #b63737;
+    $success-color: #526c35;
+    $warning-color: #7c6037;
+
+    @if $color-scheme == "dark" {
+        $error-color: #f7768e;
+        $success-color: #9ece6a;
+        $warning-color: #e0af68;
+    }
+
+    $warning-icon-color: $warning-color;
+}
+
 @function bg-color($level) {
-    @if $color-scheme == "light" {
+    @if $theme == "tokyo" {
+        @if $level == 0 {
+            @return $tokyo-card;
+        } @else if $level == 1 or $level == 2 {
+            @return $tokyo-page;
+        } @else {
+            @return $tokyo-side;
+        }
+    } @else if $color-scheme == "light" {
         // Inputs
         @if $level == 0 {
             @return $SILVER_100;

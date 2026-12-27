@@ -7,7 +7,7 @@ headerbar {
 
     @extend %outset-background;
     background-color: #{"@color_primary"};
-    border-radius: rem(6px) rem(6px) 0 0;
+    border-radius: radius((rem(6px) rem(6px) 0 0));
     color: $fg-color;
 
     .title {
@@ -56,7 +56,7 @@ headerbar {
     revealer headerbar {
         // Box shadow can't overlay content
         border-bottom: 1px solid $toplevel-border-color;
-        border-radius: rem(6px) rem(6px) 0 0;
+        border-radius: radius((rem(6px) rem(6px) 0 0));
         box-shadow: outset-highlight("full");
         padding: rem(6px);
     }
@@ -99,12 +99,12 @@ headerbar {
     .ssd & {
         // Box shadow can't overlay content
         border-bottom: 1px solid $toplevel-border-color;
-        border-radius: 6px 6px 0 0;
+        border-radius: radius((6px 6px 0 0));
         box-shadow: outset-highlight("full");
         padding: 3px;
 
         button {
-            border-radius: 3px;
+            border-radius: radius(3px);
             padding: 3px;
         }
     }

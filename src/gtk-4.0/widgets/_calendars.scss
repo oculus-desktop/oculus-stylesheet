@@ -20,7 +20,7 @@ calendar.view {
 
         &:selected{
             @extend selection;
-            border-radius: 99px;
+            border-radius: radius(99px);
         }
     }
 }

@@ -62,7 +62,7 @@ notebook {
 }
 
 tab {
-    border-radius: rem(3px);
+    border-radius: radius(rem(3px));
     transition: all duration("in-place") $easing;
 
     .bottom &,

@@ -22,7 +22,7 @@ scrollbar {
         background-clip: padding-box;
         background-color: rgba($fg-color, 0.6);
         border: 1px solid rgba(bg-color(2), 0.25);
-        border-radius: rem(10px);
+        border-radius: radius(rem(10px));
         margin: 1px;
         transition: all duration("expand") $easing;
     }
@@ -54,7 +54,7 @@ scrollbar {
 
     &.overlay-indicator {
         slider {
-            border-radius: rem(20px);
+            border-radius: radius(rem(20px));
         }
 
         trough {
