@@ -60,6 +60,7 @@ $on-accent: #ffffff;
     --control-radius: 0px;
     // The dock and notifications are solid, where the other themes leave them see-through
     --dock-background: #{$tokyo-side};
+    --dock-opacity: 1;
     --bubble-background: #{$tokyo-card};
 }
 
