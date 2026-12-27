@@ -59,7 +59,8 @@ $on-accent: #ffffff;
     --window-radius: 0px;
     --control-radius: 0px;
     // Flat: what the desktop's own apps draw under things that lift or press in the other themes is a line or nothing
-    --dock-shadow: 0 0 0 1px #{$tokyo-line};
+    // Inside the edge: the dock's surface is no wider than the dock, so a line around it loses its sides
+    --dock-shadow: inset 0 0 0 1px #{$tokyo-line};
     --dock-item-shadow: 0 0 0 1px #{$tokyo-line};
     --bubble-shadow: 0 0 0 1px #{$tokyo-line};
     --float-shadow: 0 0 0 1px #{$tokyo-line};
