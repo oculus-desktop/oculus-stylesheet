@@ -121,7 +121,10 @@ panel,
 popover.indicator,
 window.notification,
 window.confirmation,
-dock-window tooltip {
+dock-window tooltip,
+// Menu items name their own font, so inheriting is not enough
+popover.indicator modelbutton,
+popover.indicator modelbutton label {
     font-family: "JetBrains Mono", monospace;
 }
 
