@@ -193,3 +193,10 @@ scale > trough > slider {
     background-color: $tokyo-dim;
     border-color: transparent;
 }
+
+// A chosen button among others stands out by the selection color, having no bevel to be pressed into
+button.toggle:checked,
+.linked > button:checked {
+    background-color: $tokyo-selection;
+    border-color: #{"@accent_color"};
+}
