@@ -197,6 +197,61 @@ window.glass {
     }
 }
 
+// Controls on glass are glass too: see-through, but less so than what they stand on, since theirs is a second layer
+$control-opacity: 0.3;
+$chosen-opacity: 0.7;
+
+$raised: 'button:not(.flat):not(.image-button)', 'button.text-button.image-button:not(.flat)',
+    'button.raised:not(.flat)', 'button.circular:not(.flat)';
+
+// Sass writes an extended class inside :not() as a compound selector, which GTK drops the whole rule over. So the accent
+// buttons aren't left out of the first rule; theirs come after it and are as specific or more.
+%glass-controls {
+    @each $button in $raised {
+        #{$button}:not(:checked):not(:active):not(:disabled) {
+            background-color: #{'alpha(#{stained(bg-color(0))}, #{$control-opacity})'};
+        }
+
+        #{$button}:checked {
+            background-color: #{'alpha(black, 0.15)'};
+        }
+    }
+
+    @each $button in $raised {
+        #{$button}.suggested-action:not(:checked):not(:active):not(:disabled) {
+            background-color: #{'alpha(@selected_bg_color, #{$chosen-opacity})'};
+        }
+
+        #{$button}.destructive-action:not(:checked):not(:active):not(:disabled) {
+            background-color: #{'alpha(#{$STRAWBERRY_500}, 0.85)'};
+        }
+    }
+
+    // Column titles look like the list, not like buttons
+    columnview > header > button:not(.flat):not(.image-button) {
+        background-color: transparent;
+    }
+}
+
+window.glass {
+    // The chosen tab of a settings window (Marble.StackSwitcher)
+    --tab-checked-background: #{'alpha(@accent_color, #{$chosen-opacity})'};
+
+    headerbar,
+    actionbar,
+    .bottom-toolbar,
+    .sidebar-pane,
+    .sidebar,
+    .source-list,
+    .background.glass-pane {
+        @extend %glass-controls;
+    }
+}
+
+popover.background > contents {
+    @extend %glass-controls;
+}
+
 // Solid, with no stain, when high contrast is asked for
 @media (prefers-contrast: more) {
     :root {
@@ -214,9 +269,25 @@ window.glass {
     }
 
     window.glass {
+        --tab-checked-background: #{'@accent_color'};
+
         &,
         &.background {
             background-color: bg-color(2);
+        }
+
+        @each $button in $raised {
+            #{$button}:not(:checked):not(:active):not(:disabled) {
+                background-color: bg-color(0);
+            }
+
+            #{$button}.suggested-action:not(:checked):not(:active):not(:disabled) {
+                background-color: #{'@selected_bg_color'};
+            }
+
+            #{$button}.destructive-action:not(:checked):not(:active):not(:disabled) {
+                background-color: $STRAWBERRY_500;
+            }
         }
 
         headerbar:not(.flat),
