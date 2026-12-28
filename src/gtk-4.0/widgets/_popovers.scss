@@ -58,6 +58,10 @@
     }
 }
 
+// Granite joins a header bar menu to its button and draws the two as one shape in these
+@define-color joined_menu_bg_color #{'' + bg-color(2)};
+@define-color joined_menu_border_color #{'' + $toplevel-border-color};
+
 popover.background {
     background: transparent;
     // This stops monospace fonts from propogating for example

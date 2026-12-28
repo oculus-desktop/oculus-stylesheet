@@ -650,3 +650,6 @@ button:not(.flat):not(.suggested\-action):not(.destructive\-action):not(.suggest
         outline: 2px solid $tokyo-dim;
     }
 }
+
+// Square joined menus, like every other corner
+@define-color joined_menu_square transparent;

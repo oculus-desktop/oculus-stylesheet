@@ -32,6 +32,9 @@ $dock-stain: 0.3;
     backdrop-filter: blur(12px);
 }
 
+// A joined menu has no blur behind it, so it is the stain alone
+@define-color joined_menu_bg_color #{stained(bg-color(2))};
+
 popover.background {
     > arrow,
     > contents {
@@ -197,6 +200,15 @@ window.glass {
     }
 }
 
+// A title bar the system draws, over an X11 program's window: it cannot be glass, so it takes the color of the page
+// under it, which a program that follows the theme paints solid and stained
+.ssd-frame headerbar {
+    background-color: #{stained(bg-color(3))};
+    background-image: none;
+    border-bottom-color: transparent;
+    box-shadow: inset 0 1px 0 0 #{'alpha(@highlight_color, 0.3)'};
+}
+
 // Controls on glass are glass too: see-through, but less so than what they stand on, since theirs is a second layer
 $control-opacity: 0.3;
 $chosen-opacity: 0.75;
@@ -261,6 +273,10 @@ popover.background > contents {
         --brand-glass-opacity: 100%;
         --brand-glass-shade: 0%;
         --brand-glass-filter: none;
+    }
+
+    .ssd-frame headerbar {
+        background-color: #{'@color_primary'};
     }
 
     popover.background {
