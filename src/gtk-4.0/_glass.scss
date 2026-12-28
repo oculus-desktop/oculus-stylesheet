@@ -199,7 +199,10 @@ window.glass {
 
 // Controls on glass are glass too: see-through, but less so than what they stand on, since theirs is a second layer
 $control-opacity: 0.3;
-$chosen-opacity: 0.7;
+$chosen-opacity: 0.75;
+// A little more of the accent than the glass under them, so they read as stained glass. Their shape, gradient and
+// shadow stay Watson's.
+$control-stain: 0.18;
 
 $raised: 'button:not(.flat):not(.image-button)', 'button.text-button.image-button:not(.flat)',
     'button.raised:not(.flat)', 'button.circular:not(.flat)';
@@ -209,11 +212,11 @@ $raised: 'button:not(.flat):not(.image-button)', 'button.text-button.image-butto
 %glass-controls {
     @each $button in $raised {
         #{$button}:not(:checked):not(:active):not(:disabled) {
-            background-color: #{'alpha(#{stained(bg-color(0))}, #{$control-opacity})'};
+            background-color: #{'alpha(mix(#{bg-color(0)}, @accent_color, #{$control-stain}), #{$control-opacity})'};
         }
 
         #{$button}:checked {
-            background-color: #{'alpha(black, 0.15)'};
+            background-color: #{'alpha(mix(black, @accent_color, #{$control-stain}), 0.15)'};
         }
     }
 
